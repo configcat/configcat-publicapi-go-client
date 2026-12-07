@@ -13,7 +13,6 @@ package configcatpublicapi
 
 import (
 	"encoding/json"
-	"fmt"
 )
 
 // checks if the AddOrUpdateJiraIntegrationLinkModel type satisfies the MappedNullable interface at compile time
@@ -21,8 +20,8 @@ var _ MappedNullable = &AddOrUpdateJiraIntegrationLinkModel{}
 
 // AddOrUpdateJiraIntegrationLinkModel struct for AddOrUpdateJiraIntegrationLinkModel
 type AddOrUpdateJiraIntegrationLinkModel struct {
-	JiraJwtToken string `json:"jiraJwtToken"`
-	ClientKey string `json:"clientKey"`
+	JiraJwtToken NullableString `json:"jiraJwtToken,omitempty"`
+	ClientKey NullableString `json:"clientKey,omitempty"`
 	Description NullableString `json:"description,omitempty"`
 	Url NullableString `json:"url,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -34,10 +33,8 @@ type _AddOrUpdateJiraIntegrationLinkModel AddOrUpdateJiraIntegrationLinkModel
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAddOrUpdateJiraIntegrationLinkModel(jiraJwtToken string, clientKey string) *AddOrUpdateJiraIntegrationLinkModel {
+func NewAddOrUpdateJiraIntegrationLinkModel() *AddOrUpdateJiraIntegrationLinkModel {
 	this := AddOrUpdateJiraIntegrationLinkModel{}
-	this.JiraJwtToken = jiraJwtToken
-	this.ClientKey = clientKey
 	return &this
 }
 
@@ -49,52 +46,88 @@ func NewAddOrUpdateJiraIntegrationLinkModelWithDefaults() *AddOrUpdateJiraIntegr
 	return &this
 }
 
-// GetJiraJwtToken returns the JiraJwtToken field value
+// GetJiraJwtToken returns the JiraJwtToken field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AddOrUpdateJiraIntegrationLinkModel) GetJiraJwtToken() string {
-	if o == nil {
+	if o == nil || IsNil(o.JiraJwtToken.Get()) {
 		var ret string
 		return ret
 	}
-
-	return o.JiraJwtToken
+	return *o.JiraJwtToken.Get()
 }
 
-// GetJiraJwtTokenOk returns a tuple with the JiraJwtToken field value
+// GetJiraJwtTokenOk returns a tuple with the JiraJwtToken field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AddOrUpdateJiraIntegrationLinkModel) GetJiraJwtTokenOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.JiraJwtToken, true
+	return o.JiraJwtToken.Get(), o.JiraJwtToken.IsSet()
 }
 
-// SetJiraJwtToken sets field value
+// HasJiraJwtToken returns a boolean if a field has been set.
+func (o *AddOrUpdateJiraIntegrationLinkModel) HasJiraJwtToken() bool {
+	if o != nil && o.JiraJwtToken.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetJiraJwtToken gets a reference to the given NullableString and assigns it to the JiraJwtToken field.
 func (o *AddOrUpdateJiraIntegrationLinkModel) SetJiraJwtToken(v string) {
-	o.JiraJwtToken = v
+	o.JiraJwtToken.Set(&v)
+}
+// SetJiraJwtTokenNil sets the value for JiraJwtToken to be an explicit nil
+func (o *AddOrUpdateJiraIntegrationLinkModel) SetJiraJwtTokenNil() {
+	o.JiraJwtToken.Set(nil)
 }
 
-// GetClientKey returns the ClientKey field value
+// UnsetJiraJwtToken ensures that no value is present for JiraJwtToken, not even an explicit nil
+func (o *AddOrUpdateJiraIntegrationLinkModel) UnsetJiraJwtToken() {
+	o.JiraJwtToken.Unset()
+}
+
+// GetClientKey returns the ClientKey field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AddOrUpdateJiraIntegrationLinkModel) GetClientKey() string {
-	if o == nil {
+	if o == nil || IsNil(o.ClientKey.Get()) {
 		var ret string
 		return ret
 	}
-
-	return o.ClientKey
+	return *o.ClientKey.Get()
 }
 
-// GetClientKeyOk returns a tuple with the ClientKey field value
+// GetClientKeyOk returns a tuple with the ClientKey field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AddOrUpdateJiraIntegrationLinkModel) GetClientKeyOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.ClientKey, true
+	return o.ClientKey.Get(), o.ClientKey.IsSet()
 }
 
-// SetClientKey sets field value
+// HasClientKey returns a boolean if a field has been set.
+func (o *AddOrUpdateJiraIntegrationLinkModel) HasClientKey() bool {
+	if o != nil && o.ClientKey.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetClientKey gets a reference to the given NullableString and assigns it to the ClientKey field.
 func (o *AddOrUpdateJiraIntegrationLinkModel) SetClientKey(v string) {
-	o.ClientKey = v
+	o.ClientKey.Set(&v)
+}
+// SetClientKeyNil sets the value for ClientKey to be an explicit nil
+func (o *AddOrUpdateJiraIntegrationLinkModel) SetClientKeyNil() {
+	o.ClientKey.Set(nil)
+}
+
+// UnsetClientKey ensures that no value is present for ClientKey, not even an explicit nil
+func (o *AddOrUpdateJiraIntegrationLinkModel) UnsetClientKey() {
+	o.ClientKey.Unset()
 }
 
 // GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -191,8 +224,12 @@ func (o AddOrUpdateJiraIntegrationLinkModel) MarshalJSON() ([]byte, error) {
 
 func (o AddOrUpdateJiraIntegrationLinkModel) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["jiraJwtToken"] = o.JiraJwtToken
-	toSerialize["clientKey"] = o.ClientKey
+	if o.JiraJwtToken.IsSet() {
+		toSerialize["jiraJwtToken"] = o.JiraJwtToken.Get()
+	}
+	if o.ClientKey.IsSet() {
+		toSerialize["clientKey"] = o.ClientKey.Get()
+	}
 	if o.Description.IsSet() {
 		toSerialize["description"] = o.Description.Get()
 	}
@@ -208,28 +245,6 @@ func (o AddOrUpdateJiraIntegrationLinkModel) ToMap() (map[string]interface{}, er
 }
 
 func (o *AddOrUpdateJiraIntegrationLinkModel) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"jiraJwtToken",
-		"clientKey",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err;
-	}
-
-	for _, requiredProperty := range(requiredProperties) {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
-		}
-	}
-
 	varAddOrUpdateJiraIntegrationLinkModel := _AddOrUpdateJiraIntegrationLinkModel{}
 
 	err = json.Unmarshal(data, &varAddOrUpdateJiraIntegrationLinkModel)

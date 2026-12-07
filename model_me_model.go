@@ -21,6 +21,7 @@ var _ MappedNullable = &MeModel{}
 
 // MeModel struct for MeModel
 type MeModel struct {
+	Id string `json:"id"`
 	Email string `json:"email"`
 	FullName string `json:"fullName"`
 	AdditionalProperties map[string]interface{}
@@ -32,8 +33,9 @@ type _MeModel MeModel
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMeModel(email string, fullName string) *MeModel {
+func NewMeModel(id string, email string, fullName string) *MeModel {
 	this := MeModel{}
+	this.Id = id
 	this.Email = email
 	this.FullName = fullName
 	return &this
@@ -45,6 +47,30 @@ func NewMeModel(email string, fullName string) *MeModel {
 func NewMeModelWithDefaults() *MeModel {
 	this := MeModel{}
 	return &this
+}
+
+// GetId returns the Id field value
+func (o *MeModel) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *MeModel) GetIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *MeModel) SetId(v string) {
+	o.Id = v
 }
 
 // GetEmail returns the Email field value
@@ -105,6 +131,7 @@ func (o MeModel) MarshalJSON() ([]byte, error) {
 
 func (o MeModel) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	toSerialize["id"] = o.Id
 	toSerialize["email"] = o.Email
 	toSerialize["fullName"] = o.FullName
 
@@ -120,6 +147,7 @@ func (o *MeModel) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
+		"id",
 		"email",
 		"fullName",
 	}
@@ -151,6 +179,7 @@ func (o *MeModel) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
 		delete(additionalProperties, "email")
 		delete(additionalProperties, "fullName")
 		o.AdditionalProperties = additionalProperties

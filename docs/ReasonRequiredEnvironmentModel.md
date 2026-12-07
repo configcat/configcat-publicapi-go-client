@@ -6,13 +6,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **EnvironmentId** | **string** | Identifier of the Environment. | 
 **ReasonRequired** | **bool** | Indicates that a mandatory note is required in this Environment for saving and publishing. | 
-**EnvironmentName** | **NullableString** | Name of the Environment. | 
+**EnvironmentName** | **string** | Name of the Environment. | 
 
 ## Methods
 
 ### NewReasonRequiredEnvironmentModel
 
-`func NewReasonRequiredEnvironmentModel(environmentId string, reasonRequired bool, environmentName NullableString, ) *ReasonRequiredEnvironmentModel`
+`func NewReasonRequiredEnvironmentModel(environmentId string, reasonRequired bool, environmentName string, ) *ReasonRequiredEnvironmentModel`
 
 NewReasonRequiredEnvironmentModel instantiates a new ReasonRequiredEnvironmentModel object
 This constructor will assign default values to properties that have it defined,
@@ -87,16 +87,6 @@ and a boolean to check if the value has been set.
 SetEnvironmentName sets EnvironmentName field to given value.
 
 
-### SetEnvironmentNameNil
-
-`func (o *ReasonRequiredEnvironmentModel) SetEnvironmentNameNil(b bool)`
-
- SetEnvironmentNameNil sets the value for EnvironmentName to be an explicit nil
-
-### UnsetEnvironmentName
-`func (o *ReasonRequiredEnvironmentModel) UnsetEnvironmentName()`
-
-UnsetEnvironmentName ensures that no value is present for EnvironmentName, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

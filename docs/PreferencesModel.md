@@ -111,16 +111,6 @@ and a boolean to check if the value has been set.
 SetReasonRequiredEnvironments sets ReasonRequiredEnvironments field to given value.
 
 
-### SetReasonRequiredEnvironmentsNil
-
-`func (o *PreferencesModel) SetReasonRequiredEnvironmentsNil(b bool)`
-
- SetReasonRequiredEnvironmentsNil sets the value for ReasonRequiredEnvironments to be an explicit nil
-
-### UnsetReasonRequiredEnvironments
-`func (o *PreferencesModel) UnsetReasonRequiredEnvironments()`
-
-UnsetReasonRequiredEnvironments ensures that no value is present for ReasonRequiredEnvironments, not even an explicit nil
 ### GetMandatorySettingHint
 
 `func (o *PreferencesModel) GetMandatorySettingHint() bool`
@@ -181,16 +171,6 @@ and a boolean to check if the value has been set.
 SetApproveRequiredEnvironments sets ApproveRequiredEnvironments field to given value.
 
 
-### SetApproveRequiredEnvironmentsNil
-
-`func (o *PreferencesModel) SetApproveRequiredEnvironmentsNil(b bool)`
-
- SetApproveRequiredEnvironmentsNil sets the value for ApproveRequiredEnvironments to be an explicit nil
-
-### UnsetApproveRequiredEnvironments
-`func (o *PreferencesModel) UnsetApproveRequiredEnvironments()`
-
-UnsetApproveRequiredEnvironments ensures that no value is present for ApproveRequiredEnvironments, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

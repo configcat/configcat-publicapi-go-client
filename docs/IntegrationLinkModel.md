@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Key** | **NullableString** |  | 
+**Key** | **string** |  | 
 **Description** | **NullableString** |  | 
 **IntegrationLinkType** | [**IntegrationLinkType**](IntegrationLinkType.md) |  | 
 **Url** | **NullableString** |  | 
@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 
 ### NewIntegrationLinkModel
 
-`func NewIntegrationLinkModel(key NullableString, description NullableString, integrationLinkType IntegrationLinkType, url NullableString, ) *IntegrationLinkModel`
+`func NewIntegrationLinkModel(key string, description NullableString, integrationLinkType IntegrationLinkType, url NullableString, ) *IntegrationLinkModel`
 
 NewIntegrationLinkModel instantiates a new IntegrationLinkModel object
 This constructor will assign default values to properties that have it defined,
@@ -48,16 +48,6 @@ and a boolean to check if the value has been set.
 SetKey sets Key field to given value.
 
 
-### SetKeyNil
-
-`func (o *IntegrationLinkModel) SetKeyNil(b bool)`
-
- SetKeyNil sets the value for Key to be an explicit nil
-
-### UnsetKey
-`func (o *IntegrationLinkModel) UnsetKey()`
-
-UnsetKey ensures that no value is present for Key, not even an explicit nil
 ### GetDescription
 
 `func (o *IntegrationLinkModel) GetDescription() string`

@@ -136,7 +136,6 @@ func (o *PreferencesModel) SetShowVariationId(v bool) {
 }
 
 // GetReasonRequiredEnvironments returns the ReasonRequiredEnvironments field value
-// If the value is explicit nil, the zero value for []ReasonRequiredEnvironmentModel will be returned
 func (o *PreferencesModel) GetReasonRequiredEnvironments() []ReasonRequiredEnvironmentModel {
 	if o == nil {
 		var ret []ReasonRequiredEnvironmentModel
@@ -148,9 +147,8 @@ func (o *PreferencesModel) GetReasonRequiredEnvironments() []ReasonRequiredEnvir
 
 // GetReasonRequiredEnvironmentsOk returns a tuple with the ReasonRequiredEnvironments field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PreferencesModel) GetReasonRequiredEnvironmentsOk() ([]ReasonRequiredEnvironmentModel, bool) {
-	if o == nil || IsNil(o.ReasonRequiredEnvironments) {
+	if o == nil {
 		return nil, false
 	}
 	return o.ReasonRequiredEnvironments, true
@@ -210,7 +208,6 @@ func (o *PreferencesModel) SetApproveRequired(v bool) {
 }
 
 // GetApproveRequiredEnvironments returns the ApproveRequiredEnvironments field value
-// If the value is explicit nil, the zero value for []ApproveRequiredEnvironmentModel will be returned
 func (o *PreferencesModel) GetApproveRequiredEnvironments() []ApproveRequiredEnvironmentModel {
 	if o == nil {
 		var ret []ApproveRequiredEnvironmentModel
@@ -222,9 +219,8 @@ func (o *PreferencesModel) GetApproveRequiredEnvironments() []ApproveRequiredEnv
 
 // GetApproveRequiredEnvironmentsOk returns a tuple with the ApproveRequiredEnvironments field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PreferencesModel) GetApproveRequiredEnvironmentsOk() ([]ApproveRequiredEnvironmentModel, bool) {
-	if o == nil || IsNil(o.ApproveRequiredEnvironments) {
+	if o == nil {
 		return nil, false
 	}
 	return o.ApproveRequiredEnvironments, true
@@ -248,14 +244,10 @@ func (o PreferencesModel) ToMap() (map[string]interface{}, error) {
 	toSerialize["reasonRequired"] = o.ReasonRequired
 	toSerialize["keyGenerationMode"] = o.KeyGenerationMode
 	toSerialize["showVariationId"] = o.ShowVariationId
-	if o.ReasonRequiredEnvironments != nil {
-		toSerialize["reasonRequiredEnvironments"] = o.ReasonRequiredEnvironments
-	}
+	toSerialize["reasonRequiredEnvironments"] = o.ReasonRequiredEnvironments
 	toSerialize["mandatorySettingHint"] = o.MandatorySettingHint
 	toSerialize["approveRequired"] = o.ApproveRequired
-	if o.ApproveRequiredEnvironments != nil {
-		toSerialize["approveRequiredEnvironments"] = o.ApproveRequiredEnvironments
-	}
+	toSerialize["approveRequiredEnvironments"] = o.ApproveRequiredEnvironments
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value

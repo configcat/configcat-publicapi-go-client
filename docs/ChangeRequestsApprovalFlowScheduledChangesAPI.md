@@ -762,7 +762,7 @@ func main() {
 	scheduleFilter := openapiclient.ChangeRequestScheduleFilter("nonScheduled") // ChangeRequestScheduleFilter | Filter Change Requests by schedule state. (optional)
 	approveRequiredFilter := openapiclient.ChangeRequestApproveRequiredFilter("approveNotRequired") // ChangeRequestApproveRequiredFilter | Filter Change Requests by approval requirement. (optional)
 	needsAttentionFilter := openapiclient.NeedsAttentionFilter("notNeedsAttention") // NeedsAttentionFilter | Filter Change Requests by whether they need attention. (optional)
-	pageNumber := int32(56) // int32 | Page number (min: 1). (optional) (default to 1)
+	pageNumber := int32(56) // int32 | Page number (min: 1, max: 1000000). (optional) (default to 1)
 	pageSize := int32(56) // int32 | Page size (min: 1, max: 100). (optional) (default to 25)
 
 	configuration := openapiclient.NewConfiguration()
@@ -800,7 +800,7 @@ Name | Type | Description  | Notes
  **scheduleFilter** | [**ChangeRequestScheduleFilter**](ChangeRequestScheduleFilter.md) | Filter Change Requests by schedule state. | 
  **approveRequiredFilter** | [**ChangeRequestApproveRequiredFilter**](ChangeRequestApproveRequiredFilter.md) | Filter Change Requests by approval requirement. | 
  **needsAttentionFilter** | [**NeedsAttentionFilter**](NeedsAttentionFilter.md) | Filter Change Requests by whether they need attention. | 
- **pageNumber** | **int32** | Page number (min: 1). | [default to 1]
+ **pageNumber** | **int32** | Page number (min: 1, max: 1000000). | [default to 1]
  **pageSize** | **int32** | Page size (min: 1, max: 100). | [default to 25]
 
 ### Return type

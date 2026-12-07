@@ -8,7 +8,6 @@ Method | HTTP request | Description
 [**DeleteIntegrationLink**](IntegrationLinksAPI.md#DeleteIntegrationLink) | **Delete** /v1/environments/{environmentId}/settings/{settingId}/integrationLinks/{integrationLinkType}/{key} | Delete Integration link
 [**GetIntegrationLinkDetails**](IntegrationLinksAPI.md#GetIntegrationLinkDetails) | **Get** /v1/integrationLink/{integrationLinkType}/{key}/details | Get Integration link
 [**JiraAddOrUpdateIntegrationLink**](IntegrationLinksAPI.md#JiraAddOrUpdateIntegrationLink) | **Post** /v1/jira/environments/{environmentId}/settings/{settingId}/integrationLinks/{key} | 
-[**JiraConnect**](IntegrationLinksAPI.md#JiraConnect) | **Post** /v1/jira/connect | 
 
 
 
@@ -247,7 +246,7 @@ Name | Type | Description  | Notes
 
 ## JiraAddOrUpdateIntegrationLink
 
-> IntegrationLinkModel JiraAddOrUpdateIntegrationLink(ctx, environmentId, settingId, key).AddOrUpdateJiraIntegrationLinkModel(addOrUpdateJiraIntegrationLinkModel).Execute()
+> IntegrationLinkModel JiraAddOrUpdateIntegrationLink(ctx, environmentId, settingId, key).XAtlassianCloudId(xAtlassianCloudId).AddOrUpdateJiraIntegrationLinkModel(addOrUpdateJiraIntegrationLinkModel).Execute()
 
 
 
@@ -267,11 +266,12 @@ func main() {
 	environmentId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | The identifier of the Environment.
 	settingId := int32(56) // int32 | The id of the Setting.
 	key := "key_example" // string | The key of the integration link.
-	addOrUpdateJiraIntegrationLinkModel := *openapiclient.NewAddOrUpdateJiraIntegrationLinkModel("JiraJwtToken_example", "ClientKey_example") // AddOrUpdateJiraIntegrationLinkModel |  (optional)
+	xAtlassianCloudId := "xAtlassianCloudId_example" // string | The X-Atlassian-Cloud-Id header value. (optional)
+	addOrUpdateJiraIntegrationLinkModel := *openapiclient.NewAddOrUpdateJiraIntegrationLinkModel() // AddOrUpdateJiraIntegrationLinkModel |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.IntegrationLinksAPI.JiraAddOrUpdateIntegrationLink(context.Background(), environmentId, settingId, key).AddOrUpdateJiraIntegrationLinkModel(addOrUpdateJiraIntegrationLinkModel).Execute()
+	resp, r, err := apiClient.IntegrationLinksAPI.JiraAddOrUpdateIntegrationLink(context.Background(), environmentId, settingId, key).XAtlassianCloudId(xAtlassianCloudId).AddOrUpdateJiraIntegrationLinkModel(addOrUpdateJiraIntegrationLinkModel).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `IntegrationLinksAPI.JiraAddOrUpdateIntegrationLink``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -301,6 +301,7 @@ Name | Type | Description  | Notes
 
 
 
+ **xAtlassianCloudId** | **string** | The X-Atlassian-Cloud-Id header value. | 
  **addOrUpdateJiraIntegrationLinkModel** | [**AddOrUpdateJiraIntegrationLinkModel**](AddOrUpdateJiraIntegrationLinkModel.md) |  | 
 
 ### Return type
@@ -315,68 +316,6 @@ Name | Type | Description  | Notes
 
 - **Content-Type**: application/json, text/json, application/*+json
 - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## JiraConnect
-
-> JiraConnect(ctx).ConnectRequest(connectRequest).Execute()
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/configcat/configcat-publicapi-go-client/v3"
-)
-
-func main() {
-	connectRequest := *openapiclient.NewConnectRequest("ClientKey_example", "JiraJwtToken_example") // ConnectRequest |  (optional)
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	r, err := apiClient.IntegrationLinksAPI.JiraConnect(context.Background()).ConnectRequest(connectRequest).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `IntegrationLinksAPI.JiraConnect``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-}
-```
-
-### Path Parameters
-
-
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiJiraConnectRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **connectRequest** | [**ConnectRequest**](ConnectRequest.md) |  | 
-
-### Return type
-
- (empty response body)
-
-### Authorization
-
-[Basic](../README.md#Basic)
-
-### HTTP request headers
-
-- **Content-Type**: application/json, text/json, application/*+json
-- **Accept**: Not defined
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)

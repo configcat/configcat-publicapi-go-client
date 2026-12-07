@@ -25,7 +25,7 @@ type InvitationModel struct {
 	// The identifier of the Invitation.
 	InvitationId string `json:"invitationId"`
 	// The invited user's email address.
-	Email NullableString `json:"email"`
+	Email string `json:"email"`
 	// The identifier of the Permission Group the user was invited to.
 	PermissionGroupId int64 `json:"permissionGroupId"`
 	// Creation time of the Invitation.
@@ -41,7 +41,7 @@ type _InvitationModel InvitationModel
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewInvitationModel(invitationId string, email NullableString, permissionGroupId int64, createdAt time.Time, expired bool) *InvitationModel {
+func NewInvitationModel(invitationId string, email string, permissionGroupId int64, createdAt time.Time, expired bool) *InvitationModel {
 	this := InvitationModel{}
 	this.InvitationId = invitationId
 	this.Email = email
@@ -84,29 +84,27 @@ func (o *InvitationModel) SetInvitationId(v string) {
 }
 
 // GetEmail returns the Email field value
-// If the value is explicit nil, the zero value for string will be returned
 func (o *InvitationModel) GetEmail() string {
-	if o == nil || o.Email.Get() == nil {
+	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return *o.Email.Get()
+	return o.Email
 }
 
 // GetEmailOk returns a tuple with the Email field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *InvitationModel) GetEmailOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.Email.Get(), o.Email.IsSet()
+	return &o.Email, true
 }
 
 // SetEmail sets field value
 func (o *InvitationModel) SetEmail(v string) {
-	o.Email.Set(&v)
+	o.Email = v
 }
 
 // GetPermissionGroupId returns the PermissionGroupId field value
@@ -192,7 +190,7 @@ func (o InvitationModel) MarshalJSON() ([]byte, error) {
 func (o InvitationModel) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["invitationId"] = o.InvitationId
-	toSerialize["email"] = o.Email.Get()
+	toSerialize["email"] = o.Email
 	toSerialize["permissionGroupId"] = o.PermissionGroupId
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["expired"] = o.Expired

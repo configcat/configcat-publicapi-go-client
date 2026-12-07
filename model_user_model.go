@@ -22,11 +22,11 @@ var _ MappedNullable = &UserModel{}
 // UserModel struct for UserModel
 type UserModel struct {
 	// Identifier of the Member.
-	UserId NullableString `json:"userId"`
+	UserId string `json:"userId"`
 	// Name of the Member.
-	FullName NullableString `json:"fullName"`
+	FullName string `json:"fullName"`
 	// Email of the Member.
-	Email NullableString `json:"email"`
+	Email string `json:"email"`
 	// Determines whether 2FA is enabled for the Member.
 	TwoFactorEnabled bool `json:"twoFactorEnabled"`
 	AdditionalProperties map[string]interface{}
@@ -38,7 +38,7 @@ type _UserModel UserModel
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewUserModel(userId NullableString, fullName NullableString, email NullableString, twoFactorEnabled bool) *UserModel {
+func NewUserModel(userId string, fullName string, email string, twoFactorEnabled bool) *UserModel {
 	this := UserModel{}
 	this.UserId = userId
 	this.FullName = fullName
@@ -56,81 +56,75 @@ func NewUserModelWithDefaults() *UserModel {
 }
 
 // GetUserId returns the UserId field value
-// If the value is explicit nil, the zero value for string will be returned
 func (o *UserModel) GetUserId() string {
-	if o == nil || o.UserId.Get() == nil {
+	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return *o.UserId.Get()
+	return o.UserId
 }
 
 // GetUserIdOk returns a tuple with the UserId field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *UserModel) GetUserIdOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.UserId.Get(), o.UserId.IsSet()
+	return &o.UserId, true
 }
 
 // SetUserId sets field value
 func (o *UserModel) SetUserId(v string) {
-	o.UserId.Set(&v)
+	o.UserId = v
 }
 
 // GetFullName returns the FullName field value
-// If the value is explicit nil, the zero value for string will be returned
 func (o *UserModel) GetFullName() string {
-	if o == nil || o.FullName.Get() == nil {
+	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return *o.FullName.Get()
+	return o.FullName
 }
 
 // GetFullNameOk returns a tuple with the FullName field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *UserModel) GetFullNameOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.FullName.Get(), o.FullName.IsSet()
+	return &o.FullName, true
 }
 
 // SetFullName sets field value
 func (o *UserModel) SetFullName(v string) {
-	o.FullName.Set(&v)
+	o.FullName = v
 }
 
 // GetEmail returns the Email field value
-// If the value is explicit nil, the zero value for string will be returned
 func (o *UserModel) GetEmail() string {
-	if o == nil || o.Email.Get() == nil {
+	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return *o.Email.Get()
+	return o.Email
 }
 
 // GetEmailOk returns a tuple with the Email field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *UserModel) GetEmailOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.Email.Get(), o.Email.IsSet()
+	return &o.Email, true
 }
 
 // SetEmail sets field value
 func (o *UserModel) SetEmail(v string) {
-	o.Email.Set(&v)
+	o.Email = v
 }
 
 // GetTwoFactorEnabled returns the TwoFactorEnabled field value
@@ -167,9 +161,9 @@ func (o UserModel) MarshalJSON() ([]byte, error) {
 
 func (o UserModel) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["userId"] = o.UserId.Get()
-	toSerialize["fullName"] = o.FullName.Get()
-	toSerialize["email"] = o.Email.Get()
+	toSerialize["userId"] = o.UserId
+	toSerialize["fullName"] = o.FullName
+	toSerialize["email"] = o.Email
 	toSerialize["twoFactorEnabled"] = o.TwoFactorEnabled
 
 	for key, value := range o.AdditionalProperties {

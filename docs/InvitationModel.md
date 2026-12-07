@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **InvitationId** | **string** | The identifier of the Invitation. | 
-**Email** | **NullableString** | The invited user&#39;s email address. | 
+**Email** | **string** | The invited user&#39;s email address. | 
 **PermissionGroupId** | **int64** | The identifier of the Permission Group the user was invited to. | 
 **CreatedAt** | **time.Time** | Creation time of the Invitation. | 
 **Expired** | **bool** | Determines whether the Invitation is expired. | 
@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 
 ### NewInvitationModel
 
-`func NewInvitationModel(invitationId string, email NullableString, permissionGroupId int64, createdAt time.Time, expired bool, ) *InvitationModel`
+`func NewInvitationModel(invitationId string, email string, permissionGroupId int64, createdAt time.Time, expired bool, ) *InvitationModel`
 
 NewInvitationModel instantiates a new InvitationModel object
 This constructor will assign default values to properties that have it defined,
@@ -69,16 +69,6 @@ and a boolean to check if the value has been set.
 SetEmail sets Email field to given value.
 
 
-### SetEmailNil
-
-`func (o *InvitationModel) SetEmailNil(b bool)`
-
- SetEmailNil sets the value for Email to be an explicit nil
-
-### UnsetEmail
-`func (o *InvitationModel) UnsetEmail()`
-
-UnsetEmail ensures that no value is present for Email, not even an explicit nil
 ### GetPermissionGroupId
 
 `func (o *InvitationModel) GetPermissionGroupId() int64`

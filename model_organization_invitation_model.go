@@ -25,11 +25,11 @@ type OrganizationInvitationModel struct {
 	// The identifier of the Invitation.
 	InvitationId string `json:"invitationId"`
 	// The invited user's email address.
-	Email NullableString `json:"email"`
+	Email string `json:"email"`
 	// The identifier of the Product the user was invited to.
 	ProductId string `json:"productId"`
 	// The name of the Product the user was invited to.
-	ProductName NullableString `json:"productName"`
+	ProductName string `json:"productName"`
 	// The identifier of the Permission Group the user was invited to.
 	PermissionGroupId int64 `json:"permissionGroupId"`
 	// Creation time of the Invitation.
@@ -47,7 +47,7 @@ type _OrganizationInvitationModel OrganizationInvitationModel
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOrganizationInvitationModel(invitationId string, email NullableString, productId string, productName NullableString, permissionGroupId int64, createdAt time.Time, expired bool, expires time.Time) *OrganizationInvitationModel {
+func NewOrganizationInvitationModel(invitationId string, email string, productId string, productName string, permissionGroupId int64, createdAt time.Time, expired bool, expires time.Time) *OrganizationInvitationModel {
 	this := OrganizationInvitationModel{}
 	this.InvitationId = invitationId
 	this.Email = email
@@ -93,29 +93,27 @@ func (o *OrganizationInvitationModel) SetInvitationId(v string) {
 }
 
 // GetEmail returns the Email field value
-// If the value is explicit nil, the zero value for string will be returned
 func (o *OrganizationInvitationModel) GetEmail() string {
-	if o == nil || o.Email.Get() == nil {
+	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return *o.Email.Get()
+	return o.Email
 }
 
 // GetEmailOk returns a tuple with the Email field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *OrganizationInvitationModel) GetEmailOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.Email.Get(), o.Email.IsSet()
+	return &o.Email, true
 }
 
 // SetEmail sets field value
 func (o *OrganizationInvitationModel) SetEmail(v string) {
-	o.Email.Set(&v)
+	o.Email = v
 }
 
 // GetProductId returns the ProductId field value
@@ -143,29 +141,27 @@ func (o *OrganizationInvitationModel) SetProductId(v string) {
 }
 
 // GetProductName returns the ProductName field value
-// If the value is explicit nil, the zero value for string will be returned
 func (o *OrganizationInvitationModel) GetProductName() string {
-	if o == nil || o.ProductName.Get() == nil {
+	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return *o.ProductName.Get()
+	return o.ProductName
 }
 
 // GetProductNameOk returns a tuple with the ProductName field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *OrganizationInvitationModel) GetProductNameOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.ProductName.Get(), o.ProductName.IsSet()
+	return &o.ProductName, true
 }
 
 // SetProductName sets field value
 func (o *OrganizationInvitationModel) SetProductName(v string) {
-	o.ProductName.Set(&v)
+	o.ProductName = v
 }
 
 // GetPermissionGroupId returns the PermissionGroupId field value
@@ -275,9 +271,9 @@ func (o OrganizationInvitationModel) MarshalJSON() ([]byte, error) {
 func (o OrganizationInvitationModel) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["invitationId"] = o.InvitationId
-	toSerialize["email"] = o.Email.Get()
+	toSerialize["email"] = o.Email
 	toSerialize["productId"] = o.ProductId
-	toSerialize["productName"] = o.ProductName.Get()
+	toSerialize["productName"] = o.ProductName
 	toSerialize["permissionGroupId"] = o.PermissionGroupId
 	toSerialize["createdAt"] = o.CreatedAt
 	toSerialize["expired"] = o.Expired

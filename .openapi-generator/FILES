@@ -71,7 +71,6 @@ docs/ConfigSettingFormulasModel.md
 docs/ConfigSettingValueModel.md
 docs/ConfigSettingValuesModel.md
 docs/ConfigsAPI.md
-docs/ConnectRequest.md
 docs/ConnectionPreferences.md
 docs/CreateChangeRequestModel.md
 docs/CreateChangeRequestProposedChangeModel.md
@@ -298,7 +297,6 @@ model_config_setting_formula_model.go
 model_config_setting_formulas_model.go
 model_config_setting_value_model.go
 model_config_setting_values_model.go
-model_connect_request.go
 model_connection_preferences.go
 model_create_change_request_model.go
 model_create_change_request_proposed_change_model.go
@@ -464,6 +462,4 @@ model_webhook_notification.go
 model_webhook_response_model.go
 model_webhook_signing_keys_model.go
 response.go
-test/api_change_requests_approval_flow_scheduled_changes_test.go
-test/api_usage_quota_test.go
 utils.go

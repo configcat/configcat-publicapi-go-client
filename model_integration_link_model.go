@@ -21,7 +21,7 @@ var _ MappedNullable = &IntegrationLinkModel{}
 
 // IntegrationLinkModel struct for IntegrationLinkModel
 type IntegrationLinkModel struct {
-	Key NullableString `json:"key"`
+	Key string `json:"key"`
 	Description NullableString `json:"description"`
 	IntegrationLinkType IntegrationLinkType `json:"integrationLinkType"`
 	Url NullableString `json:"url"`
@@ -34,7 +34,7 @@ type _IntegrationLinkModel IntegrationLinkModel
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewIntegrationLinkModel(key NullableString, description NullableString, integrationLinkType IntegrationLinkType, url NullableString) *IntegrationLinkModel {
+func NewIntegrationLinkModel(key string, description NullableString, integrationLinkType IntegrationLinkType, url NullableString) *IntegrationLinkModel {
 	this := IntegrationLinkModel{}
 	this.Key = key
 	this.Description = description
@@ -52,29 +52,27 @@ func NewIntegrationLinkModelWithDefaults() *IntegrationLinkModel {
 }
 
 // GetKey returns the Key field value
-// If the value is explicit nil, the zero value for string will be returned
 func (o *IntegrationLinkModel) GetKey() string {
-	if o == nil || o.Key.Get() == nil {
+	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return *o.Key.Get()
+	return o.Key
 }
 
 // GetKeyOk returns a tuple with the Key field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *IntegrationLinkModel) GetKeyOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.Key.Get(), o.Key.IsSet()
+	return &o.Key, true
 }
 
 // SetKey sets field value
 func (o *IntegrationLinkModel) SetKey(v string) {
-	o.Key.Set(&v)
+	o.Key = v
 }
 
 // GetDescription returns the Description field value
@@ -163,7 +161,7 @@ func (o IntegrationLinkModel) MarshalJSON() ([]byte, error) {
 
 func (o IntegrationLinkModel) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["key"] = o.Key.Get()
+	toSerialize["key"] = o.Key
 	toSerialize["description"] = o.Description.Get()
 	toSerialize["integrationLinkType"] = o.IntegrationLinkType
 	toSerialize["url"] = o.Url.Get()

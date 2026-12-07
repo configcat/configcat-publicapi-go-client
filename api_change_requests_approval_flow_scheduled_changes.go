@@ -1141,7 +1141,7 @@ func (r ChangeRequestsApprovalFlowScheduledChangesAPIGetChangeRequestsRequest) N
 	return r
 }
 
-// Page number (min: 1).
+// Page number (min: 1, max: 1000000).
 func (r ChangeRequestsApprovalFlowScheduledChangesAPIGetChangeRequestsRequest) PageNumber(pageNumber int32) ChangeRequestsApprovalFlowScheduledChangesAPIGetChangeRequestsRequest {
 	r.pageNumber = &pageNumber
 	return r

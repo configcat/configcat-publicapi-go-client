@@ -26,7 +26,7 @@ type ReasonRequiredEnvironmentModel struct {
 	// Indicates that a mandatory note is required in this Environment for saving and publishing.
 	ReasonRequired bool `json:"reasonRequired"`
 	// Name of the Environment.
-	EnvironmentName NullableString `json:"environmentName"`
+	EnvironmentName string `json:"environmentName"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -36,7 +36,7 @@ type _ReasonRequiredEnvironmentModel ReasonRequiredEnvironmentModel
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewReasonRequiredEnvironmentModel(environmentId string, reasonRequired bool, environmentName NullableString) *ReasonRequiredEnvironmentModel {
+func NewReasonRequiredEnvironmentModel(environmentId string, reasonRequired bool, environmentName string) *ReasonRequiredEnvironmentModel {
 	this := ReasonRequiredEnvironmentModel{}
 	this.EnvironmentId = environmentId
 	this.ReasonRequired = reasonRequired
@@ -101,29 +101,27 @@ func (o *ReasonRequiredEnvironmentModel) SetReasonRequired(v bool) {
 }
 
 // GetEnvironmentName returns the EnvironmentName field value
-// If the value is explicit nil, the zero value for string will be returned
 func (o *ReasonRequiredEnvironmentModel) GetEnvironmentName() string {
-	if o == nil || o.EnvironmentName.Get() == nil {
+	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return *o.EnvironmentName.Get()
+	return o.EnvironmentName
 }
 
 // GetEnvironmentNameOk returns a tuple with the EnvironmentName field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ReasonRequiredEnvironmentModel) GetEnvironmentNameOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.EnvironmentName.Get(), o.EnvironmentName.IsSet()
+	return &o.EnvironmentName, true
 }
 
 // SetEnvironmentName sets field value
 func (o *ReasonRequiredEnvironmentModel) SetEnvironmentName(v string) {
-	o.EnvironmentName.Set(&v)
+	o.EnvironmentName = v
 }
 
 func (o ReasonRequiredEnvironmentModel) MarshalJSON() ([]byte, error) {
@@ -138,7 +136,7 @@ func (o ReasonRequiredEnvironmentModel) ToMap() (map[string]interface{}, error) 
 	toSerialize := map[string]interface{}{}
 	toSerialize["environmentId"] = o.EnvironmentId
 	toSerialize["reasonRequired"] = o.ReasonRequired
-	toSerialize["environmentName"] = o.EnvironmentName.Get()
+	toSerialize["environmentName"] = o.EnvironmentName
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value

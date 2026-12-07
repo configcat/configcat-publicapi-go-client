@@ -121,7 +121,7 @@ func main() {
 	auditLogType := openapiclient.AuditLogType("productCreated") // AuditLogType | Filter Audit logs by Audit log type. (optional)
 	fromUtcDateTime := time.Now() // time.Time | Filter Audit logs by starting UTC date. (optional)
 	toUtcDateTime := time.Now() // time.Time | Filter Audit logs by ending UTC date. (optional)
-	pageNumber := int32(56) // int32 | Page number (min: 1). (optional) (default to 1)
+	pageNumber := int32(56) // int32 | Page number (min: 1, max: 1000000). (optional) (default to 1)
 	pageSize := int32(56) // int32 | Page size (min: 1, max: 100). (optional) (default to 100)
 
 	configuration := openapiclient.NewConfiguration()
@@ -157,7 +157,7 @@ Name | Type | Description  | Notes
  **auditLogType** | [**AuditLogType**](AuditLogType.md) | Filter Audit logs by Audit log type. | 
  **fromUtcDateTime** | **time.Time** | Filter Audit logs by starting UTC date. | 
  **toUtcDateTime** | **time.Time** | Filter Audit logs by ending UTC date. | 
- **pageNumber** | **int32** | Page number (min: 1). | [default to 1]
+ **pageNumber** | **int32** | Page number (min: 1, max: 1000000). | [default to 1]
  **pageSize** | **int32** | Page size (min: 1, max: 100). | [default to 100]
 
 ### Return type
@@ -360,7 +360,7 @@ func main() {
 	auditLogType := openapiclient.AuditLogType("productCreated") // AuditLogType | Filter Audit logs by Audit log type. (optional)
 	fromUtcDateTime := time.Now() // time.Time | Filter Audit logs by starting UTC date. (optional)
 	toUtcDateTime := time.Now() // time.Time | Filter Audit logs by ending UTC date. (optional)
-	pageNumber := int32(56) // int32 | Page number (min: 1). (optional) (default to 1)
+	pageNumber := int32(56) // int32 | Page number (min: 1, max: 1000000). (optional) (default to 1)
 	pageSize := int32(56) // int32 | Page size (min: 1, max: 100). (optional) (default to 100)
 
 	configuration := openapiclient.NewConfiguration()
@@ -397,7 +397,7 @@ Name | Type | Description  | Notes
  **auditLogType** | [**AuditLogType**](AuditLogType.md) | Filter Audit logs by Audit log type. | 
  **fromUtcDateTime** | **time.Time** | Filter Audit logs by starting UTC date. | 
  **toUtcDateTime** | **time.Time** | Filter Audit logs by ending UTC date. | 
- **pageNumber** | **int32** | Page number (min: 1). | [default to 1]
+ **pageNumber** | **int32** | Page number (min: 1, max: 1000000). | [default to 1]
  **pageSize** | **int32** | Page size (min: 1, max: 100). | [default to 100]
 
 ### Return type

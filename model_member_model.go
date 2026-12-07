@@ -22,15 +22,15 @@ var _ MappedNullable = &MemberModel{}
 // MemberModel struct for MemberModel
 type MemberModel struct {
 	// Identifier of the Member.
-	UserId NullableString `json:"userId"`
+	UserId string `json:"userId"`
 	// Identifier of the Product where the Member has access.
 	ProductId string `json:"productId"`
 	// Identifier of the Member's Permission Group.
 	PermissionGroupId int64 `json:"permissionGroupId"`
 	// Name of the Member.
-	FullName NullableString `json:"fullName"`
+	FullName string `json:"fullName"`
 	// Email of the Member.
-	Email NullableString `json:"email"`
+	Email string `json:"email"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -40,7 +40,7 @@ type _MemberModel MemberModel
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMemberModel(userId NullableString, productId string, permissionGroupId int64, fullName NullableString, email NullableString) *MemberModel {
+func NewMemberModel(userId string, productId string, permissionGroupId int64, fullName string, email string) *MemberModel {
 	this := MemberModel{}
 	this.UserId = userId
 	this.ProductId = productId
@@ -59,29 +59,27 @@ func NewMemberModelWithDefaults() *MemberModel {
 }
 
 // GetUserId returns the UserId field value
-// If the value is explicit nil, the zero value for string will be returned
 func (o *MemberModel) GetUserId() string {
-	if o == nil || o.UserId.Get() == nil {
+	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return *o.UserId.Get()
+	return o.UserId
 }
 
 // GetUserIdOk returns a tuple with the UserId field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MemberModel) GetUserIdOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.UserId.Get(), o.UserId.IsSet()
+	return &o.UserId, true
 }
 
 // SetUserId sets field value
 func (o *MemberModel) SetUserId(v string) {
-	o.UserId.Set(&v)
+	o.UserId = v
 }
 
 // GetProductId returns the ProductId field value
@@ -133,55 +131,51 @@ func (o *MemberModel) SetPermissionGroupId(v int64) {
 }
 
 // GetFullName returns the FullName field value
-// If the value is explicit nil, the zero value for string will be returned
 func (o *MemberModel) GetFullName() string {
-	if o == nil || o.FullName.Get() == nil {
+	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return *o.FullName.Get()
+	return o.FullName
 }
 
 // GetFullNameOk returns a tuple with the FullName field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MemberModel) GetFullNameOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.FullName.Get(), o.FullName.IsSet()
+	return &o.FullName, true
 }
 
 // SetFullName sets field value
 func (o *MemberModel) SetFullName(v string) {
-	o.FullName.Set(&v)
+	o.FullName = v
 }
 
 // GetEmail returns the Email field value
-// If the value is explicit nil, the zero value for string will be returned
 func (o *MemberModel) GetEmail() string {
-	if o == nil || o.Email.Get() == nil {
+	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return *o.Email.Get()
+	return o.Email
 }
 
 // GetEmailOk returns a tuple with the Email field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MemberModel) GetEmailOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.Email.Get(), o.Email.IsSet()
+	return &o.Email, true
 }
 
 // SetEmail sets field value
 func (o *MemberModel) SetEmail(v string) {
-	o.Email.Set(&v)
+	o.Email = v
 }
 
 func (o MemberModel) MarshalJSON() ([]byte, error) {
@@ -194,11 +188,11 @@ func (o MemberModel) MarshalJSON() ([]byte, error) {
 
 func (o MemberModel) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["userId"] = o.UserId.Get()
+	toSerialize["userId"] = o.UserId
 	toSerialize["productId"] = o.ProductId
 	toSerialize["permissionGroupId"] = o.PermissionGroupId
-	toSerialize["fullName"] = o.FullName.Get()
-	toSerialize["email"] = o.Email.Get()
+	toSerialize["fullName"] = o.FullName
+	toSerialize["email"] = o.Email
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value

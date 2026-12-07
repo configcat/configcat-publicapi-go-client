@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Key1** | **NullableString** | The first signing key. | 
+**Key1** | **string** | The first signing key. | 
 **Key2** | **NullableString** | The second signing key. | 
 
 ## Methods
 
 ### NewWebhookSigningKeysModel
 
-`func NewWebhookSigningKeysModel(key1 NullableString, key2 NullableString, ) *WebhookSigningKeysModel`
+`func NewWebhookSigningKeysModel(key1 string, key2 NullableString, ) *WebhookSigningKeysModel`
 
 NewWebhookSigningKeysModel instantiates a new WebhookSigningKeysModel object
 This constructor will assign default values to properties that have it defined,
@@ -46,16 +46,6 @@ and a boolean to check if the value has been set.
 SetKey1 sets Key1 field to given value.
 
 
-### SetKey1Nil
-
-`func (o *WebhookSigningKeysModel) SetKey1Nil(b bool)`
-
- SetKey1Nil sets the value for Key1 to be an explicit nil
-
-### UnsetKey1
-`func (o *WebhookSigningKeysModel) UnsetKey1()`
-
-UnsetKey1 ensures that no value is present for Key1, not even an explicit nil
 ### GetKey2
 
 `func (o *WebhookSigningKeysModel) GetKey2() string`

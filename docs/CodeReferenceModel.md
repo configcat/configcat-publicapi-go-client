@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Branch** | **NullableString** | The source control branch on where the scan was performed. (Source of the branch selector on the ConfigCat Dashboard) | 
+**Branch** | **string** | The source control branch on where the scan was performed. (Source of the branch selector on the ConfigCat Dashboard) | 
 **References** | [**[]ReferenceLinesModel**](ReferenceLinesModel.md) | The actual references to the given Feature Flag or Setting. | 
 **CommitUrl** | **NullableString** | The related commit&#39;s URL. | 
 **CommitHash** | **NullableString** | The related commit&#39;s hash. | 
 **SyncedAt** | **time.Time** | The date and time when the reference report was uploaded. | 
-**Repository** | **NullableString** | The source control repository that contains the scanned code. | 
+**Repository** | **string** | The source control repository that contains the scanned code. | 
 **CodeReferenceId** | **string** | The identifier of the reference report. | 
 **Uploader** | **NullableString** | The code reference scanning tool&#39;s name. | 
 
@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 
 ### NewCodeReferenceModel
 
-`func NewCodeReferenceModel(branch NullableString, references []ReferenceLinesModel, commitUrl NullableString, commitHash NullableString, syncedAt time.Time, repository NullableString, codeReferenceId string, uploader NullableString, ) *CodeReferenceModel`
+`func NewCodeReferenceModel(branch string, references []ReferenceLinesModel, commitUrl NullableString, commitHash NullableString, syncedAt time.Time, repository string, codeReferenceId string, uploader NullableString, ) *CodeReferenceModel`
 
 NewCodeReferenceModel instantiates a new CodeReferenceModel object
 This constructor will assign default values to properties that have it defined,
@@ -52,16 +52,6 @@ and a boolean to check if the value has been set.
 SetBranch sets Branch field to given value.
 
 
-### SetBranchNil
-
-`func (o *CodeReferenceModel) SetBranchNil(b bool)`
-
- SetBranchNil sets the value for Branch to be an explicit nil
-
-### UnsetBranch
-`func (o *CodeReferenceModel) UnsetBranch()`
-
-UnsetBranch ensures that no value is present for Branch, not even an explicit nil
 ### GetReferences
 
 `func (o *CodeReferenceModel) GetReferences() []ReferenceLinesModel`
@@ -82,16 +72,6 @@ and a boolean to check if the value has been set.
 SetReferences sets References field to given value.
 
 
-### SetReferencesNil
-
-`func (o *CodeReferenceModel) SetReferencesNil(b bool)`
-
- SetReferencesNil sets the value for References to be an explicit nil
-
-### UnsetReferences
-`func (o *CodeReferenceModel) UnsetReferences()`
-
-UnsetReferences ensures that no value is present for References, not even an explicit nil
 ### GetCommitUrl
 
 `func (o *CodeReferenceModel) GetCommitUrl() string`
@@ -192,16 +172,6 @@ and a boolean to check if the value has been set.
 SetRepository sets Repository field to given value.
 
 
-### SetRepositoryNil
-
-`func (o *CodeReferenceModel) SetRepositoryNil(b bool)`
-
- SetRepositoryNil sets the value for Repository to be an explicit nil
-
-### UnsetRepository
-`func (o *CodeReferenceModel) UnsetRepository()`
-
-UnsetRepository ensures that no value is present for Repository, not even an explicit nil
 ### GetCodeReferenceId
 
 `func (o *CodeReferenceModel) GetCodeReferenceId() string`
