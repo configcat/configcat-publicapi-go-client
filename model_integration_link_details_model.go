@@ -48,7 +48,6 @@ func NewIntegrationLinkDetailsModelWithDefaults() *IntegrationLinkDetailsModel {
 }
 
 // GetDetails returns the Details field value
-// If the value is explicit nil, the zero value for []IntegrationLinkDetail will be returned
 func (o *IntegrationLinkDetailsModel) GetDetails() []IntegrationLinkDetail {
 	if o == nil {
 		var ret []IntegrationLinkDetail
@@ -60,9 +59,8 @@ func (o *IntegrationLinkDetailsModel) GetDetails() []IntegrationLinkDetail {
 
 // GetDetailsOk returns a tuple with the Details field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *IntegrationLinkDetailsModel) GetDetailsOk() ([]IntegrationLinkDetail, bool) {
-	if o == nil || IsNil(o.Details) {
+	if o == nil {
 		return nil, false
 	}
 	return o.Details, true
@@ -107,9 +105,7 @@ func (o IntegrationLinkDetailsModel) MarshalJSON() ([]byte, error) {
 
 func (o IntegrationLinkDetailsModel) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.Details != nil {
-		toSerialize["details"] = o.Details
-	}
+	toSerialize["details"] = o.Details
 	toSerialize["allIntegrationLinkCount"] = o.AllIntegrationLinkCount
 
 	for key, value := range o.AdditionalProperties {

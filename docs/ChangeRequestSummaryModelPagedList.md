@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Paging** | [**NullablePagingResponseInfo**](PagingResponseInfo.md) |  | 
+**Paging** | [**PagingResponseInfo**](PagingResponseInfo.md) |  | 
 **Data** | [**[]ChangeRequestSummaryModel**](ChangeRequestSummaryModel.md) |  | 
 
 ## Methods
 
 ### NewChangeRequestSummaryModelPagedList
 
-`func NewChangeRequestSummaryModelPagedList(paging NullablePagingResponseInfo, data []ChangeRequestSummaryModel, ) *ChangeRequestSummaryModelPagedList`
+`func NewChangeRequestSummaryModelPagedList(paging PagingResponseInfo, data []ChangeRequestSummaryModel, ) *ChangeRequestSummaryModelPagedList`
 
 NewChangeRequestSummaryModelPagedList instantiates a new ChangeRequestSummaryModelPagedList object
 This constructor will assign default values to properties that have it defined,
@@ -46,16 +46,6 @@ and a boolean to check if the value has been set.
 SetPaging sets Paging field to given value.
 
 
-### SetPagingNil
-
-`func (o *ChangeRequestSummaryModelPagedList) SetPagingNil(b bool)`
-
- SetPagingNil sets the value for Paging to be an explicit nil
-
-### UnsetPaging
-`func (o *ChangeRequestSummaryModelPagedList) UnsetPaging()`
-
-UnsetPaging ensures that no value is present for Paging, not even an explicit nil
 ### GetData
 
 `func (o *ChangeRequestSummaryModelPagedList) GetData() []ChangeRequestSummaryModel`
@@ -76,16 +66,6 @@ and a boolean to check if the value has been set.
 SetData sets Data field to given value.
 
 
-### SetDataNil
-
-`func (o *ChangeRequestSummaryModelPagedList) SetDataNil(b bool)`
-
- SetDataNil sets the value for Data to be an explicit nil
-
-### UnsetData
-`func (o *ChangeRequestSummaryModelPagedList) UnsetData()`
-
-UnsetData ensures that no value is present for Data, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

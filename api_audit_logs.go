@@ -231,7 +231,7 @@ func (r AuditLogsAPIGetAuditlogsV2Request) ToUtcDateTime(toUtcDateTime time.Time
 	return r
 }
 
-// Page number (min: 1).
+// Page number (min: 1, max: 1000000).
 func (r AuditLogsAPIGetAuditlogsV2Request) PageNumber(pageNumber int32) AuditLogsAPIGetAuditlogsV2Request {
 	r.pageNumber = &pageNumber
 	return r
@@ -696,7 +696,7 @@ func (r AuditLogsAPIGetOrganizationAuditlogsV2Request) ToUtcDateTime(toUtcDateTi
 	return r
 }
 
-// Page number (min: 1).
+// Page number (min: 1, max: 1000000).
 func (r AuditLogsAPIGetOrganizationAuditlogsV2Request) PageNumber(pageNumber int32) AuditLogsAPIGetOrganizationAuditlogsV2Request {
 	r.pageNumber = &pageNumber
 	return r

@@ -6,13 +6,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **EnvironmentId** | **string** | Identifier of the Environment. | 
 **ApproveRequired** | **bool** | Indicates that a mandatory approval is required in this Environment before changes are applied. | 
-**EnvironmentName** | **NullableString** | Name of the Environment. | 
+**EnvironmentName** | **string** | Name of the Environment. | 
 
 ## Methods
 
 ### NewApproveRequiredEnvironmentModel
 
-`func NewApproveRequiredEnvironmentModel(environmentId string, approveRequired bool, environmentName NullableString, ) *ApproveRequiredEnvironmentModel`
+`func NewApproveRequiredEnvironmentModel(environmentId string, approveRequired bool, environmentName string, ) *ApproveRequiredEnvironmentModel`
 
 NewApproveRequiredEnvironmentModel instantiates a new ApproveRequiredEnvironmentModel object
 This constructor will assign default values to properties that have it defined,
@@ -87,16 +87,6 @@ and a boolean to check if the value has been set.
 SetEnvironmentName sets EnvironmentName field to given value.
 
 
-### SetEnvironmentNameNil
-
-`func (o *ApproveRequiredEnvironmentModel) SetEnvironmentNameNil(b bool)`
-
- SetEnvironmentNameNil sets the value for EnvironmentName to be an explicit nil
-
-### UnsetEnvironmentName
-`func (o *ApproveRequiredEnvironmentModel) UnsetEnvironmentName()`
-
-UnsetEnvironmentName ensures that no value is present for EnvironmentName, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

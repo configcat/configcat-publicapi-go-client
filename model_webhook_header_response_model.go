@@ -24,7 +24,7 @@ type WebhookHeaderResponseModel struct {
 	// The HTTP header key.
 	Key string `json:"key"`
 	// The HTTP header value.
-	Value string `json:"value"`
+	Value NullableString `json:"value"`
 	// Indicates whether the header value is sensitive.
 	IsSecure bool `json:"isSecure"`
 	AdditionalProperties map[string]interface{}
@@ -36,7 +36,7 @@ type _WebhookHeaderResponseModel WebhookHeaderResponseModel
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWebhookHeaderResponseModel(key string, value string, isSecure bool) *WebhookHeaderResponseModel {
+func NewWebhookHeaderResponseModel(key string, value NullableString, isSecure bool) *WebhookHeaderResponseModel {
 	this := WebhookHeaderResponseModel{}
 	this.Key = key
 	this.Value = value
@@ -77,27 +77,29 @@ func (o *WebhookHeaderResponseModel) SetKey(v string) {
 }
 
 // GetValue returns the Value field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *WebhookHeaderResponseModel) GetValue() string {
-	if o == nil {
+	if o == nil || o.Value.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.Value
+	return *o.Value.Get()
 }
 
 // GetValueOk returns a tuple with the Value field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *WebhookHeaderResponseModel) GetValueOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Value, true
+	return o.Value.Get(), o.Value.IsSet()
 }
 
 // SetValue sets field value
 func (o *WebhookHeaderResponseModel) SetValue(v string) {
-	o.Value = v
+	o.Value.Set(&v)
 }
 
 // GetIsSecure returns the IsSecure field value
@@ -135,7 +137,7 @@ func (o WebhookHeaderResponseModel) MarshalJSON() ([]byte, error) {
 func (o WebhookHeaderResponseModel) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["key"] = o.Key
-	toSerialize["value"] = o.Value
+	toSerialize["value"] = o.Value.Get()
 	toSerialize["isSecure"] = o.IsSecure
 
 	for key, value := range o.AdditionalProperties {

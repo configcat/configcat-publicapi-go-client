@@ -590,7 +590,7 @@ paths:
         schema:
           $ref: "#/components/schemas/NeedsAttentionFilter"
         style: form
-      - description: "Page number (min: 1)."
+      - description: "Page number (min: 1, max: 1000000)."
         explode: true
         in: query
         name: pageNumber
@@ -598,7 +598,7 @@ paths:
         schema:
           default: 1
           format: int32
-          maximum: 2147483647
+          maximum: 1000000
           minimum: 1
           type: integer
         style: form
@@ -1576,7 +1576,7 @@ paths:
           format: date-time
           type: string
         style: form
-      - description: "Page number (min: 1)."
+      - description: "Page number (min: 1, max: 1000000)."
         explode: true
         in: query
         name: pageNumber
@@ -1584,7 +1584,7 @@ paths:
         schema:
           default: 1
           format: int32
-          maximum: 2147483647
+          maximum: 1000000
           minimum: 1
           type: integer
         style: form
@@ -2385,7 +2385,7 @@ paths:
           format: date-time
           type: string
         style: form
-      - description: "Page number (min: 1)."
+      - description: "Page number (min: 1, max: 1000000)."
         explode: true
         in: query
         name: pageNumber
@@ -2393,7 +2393,7 @@ paths:
         schema:
           default: 1
           format: int32
-          maximum: 2147483647
+          maximum: 1000000
           minimum: 1
           type: integer
         style: form
@@ -6541,6 +6541,14 @@ paths:
         schema:
           type: string
         style: simple
+      - description: The X-Atlassian-Cloud-Id header value.
+        explode: false
+        in: header
+        name: X-Atlassian-Cloud-Id
+        required: false
+        schema:
+          type: string
+        style: simple
       requestBody:
         content:
           application/json:
@@ -6693,28 +6701,6 @@ paths:
       summary: Close Change Request
       tags:
       - Change Requests (Approval flow & Scheduled changes)
-  /v1/jira/connect:
-    post:
-      operationId: jira-connect
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/ConnectRequest"
-          text/json:
-            schema:
-              $ref: "#/components/schemas/ConnectRequest"
-          application/*+json:
-            schema:
-              $ref: "#/components/schemas/ConnectRequest"
-      responses:
-        "200":
-          description: OK
-        "429":
-          description: Too many requests. In case of the request rate exceeds the
-            rate limits.
-      tags:
-      - Integration links
   /v2/configs/{configId}/environments/{environmentId}/change-requests:
     post:
       description: Creates a new Change Request for the specified Config and Environment.
@@ -7473,10 +7459,12 @@ components:
         jiraJwtToken:
           maxLength: 15000
           minLength: 0
+          nullable: true
           type: string
         clientKey:
           maxLength: 255
           minLength: 0
+          nullable: true
           type: string
         description:
           maxLength: 1000
@@ -7488,9 +7476,6 @@ components:
           minLength: 0
           nullable: true
           type: string
-      required:
-      - clientKey
-      - jiraJwtToken
       type: object
     ApprovalPermissionType:
       description: Represents the permission group level change request approval permission.
@@ -7516,7 +7501,6 @@ components:
           type: boolean
         environmentName:
           description: Name of the Environment.
-          nullable: true
           type: string
       required:
       - approveRequired
@@ -7583,7 +7567,13 @@ components:
       type: object
     AuditLogItemModelPagedList:
       example:
-        paging: ""
+        paging:
+          currentPage: 0
+          totalPages: 6
+          pageSize: 1
+          totalCount: 5
+          hasPrevious: true
+          hasNext: true
         data:
         - auditLogId: 0
           auditLogDateTime: 2000-01-23T04:56:07.000+00:00
@@ -7611,13 +7601,10 @@ components:
           details: details
       properties:
         paging:
-          allOf:
-          - $ref: "#/components/schemas/PagingResponseInfo"
-          nullable: true
+          $ref: "#/components/schemas/PagingResponseInfo"
         data:
           items:
             $ref: "#/components/schemas/AuditLogItemModel"
-          nullable: true
           type: array
       required:
       - data
@@ -9381,7 +9368,7 @@ components:
       description: Summary of a Change Request with essential information for list
         views.
       example:
-        changeRequestId: 0
+        changeRequestId: 5
         changeRequestStatus: open
         needsAttention: true
         title: title
@@ -9394,9 +9381,9 @@ components:
         affectedSettingKeys:
         - affectedSettingKeys
         - affectedSettingKeys
-        commentCount: 6
+        commentCount: 2
         approved: true
-        conflictCount: 1
+        conflictCount: 7
         bypassApproval: true
         appliedAt: 2000-01-23T04:56:07.000+00:00
         appliedByUserId: appliedByUserId
@@ -9529,9 +9516,15 @@ components:
       type: object
     ChangeRequestSummaryModelPagedList:
       example:
-        paging: ""
+        paging:
+          currentPage: 0
+          totalPages: 6
+          pageSize: 1
+          totalCount: 5
+          hasPrevious: true
+          hasNext: true
         data:
-        - changeRequestId: 0
+        - changeRequestId: 5
           changeRequestStatus: open
           needsAttention: true
           title: title
@@ -9544,9 +9537,9 @@ components:
           affectedSettingKeys:
           - affectedSettingKeys
           - affectedSettingKeys
-          commentCount: 6
+          commentCount: 2
           approved: true
-          conflictCount: 1
+          conflictCount: 7
           bypassApproval: true
           appliedAt: 2000-01-23T04:56:07.000+00:00
           appliedByUserId: appliedByUserId
@@ -9557,7 +9550,7 @@ components:
           closedByUserEmail: closedByUserEmail
           closedByUserFullName: closedByUserFullName
           sendNotificationsToApprovers: true
-        - changeRequestId: 0
+        - changeRequestId: 5
           changeRequestStatus: open
           needsAttention: true
           title: title
@@ -9570,9 +9563,9 @@ components:
           affectedSettingKeys:
           - affectedSettingKeys
           - affectedSettingKeys
-          commentCount: 6
+          commentCount: 2
           approved: true
-          conflictCount: 1
+          conflictCount: 7
           bypassApproval: true
           appliedAt: 2000-01-23T04:56:07.000+00:00
           appliedByUserId: appliedByUserId
@@ -9585,13 +9578,10 @@ components:
           sendNotificationsToApprovers: true
       properties:
         paging:
-          allOf:
-          - $ref: "#/components/schemas/PagingResponseInfo"
-          nullable: true
+          $ref: "#/components/schemas/PagingResponseInfo"
         data:
           items:
             $ref: "#/components/schemas/ChangeRequestSummaryModel"
-          nullable: true
           type: array
       required:
       - data
@@ -9601,9 +9591,15 @@ components:
       description: Wrapper model for a paginated list of Change Requests.
       example:
         changeRequests:
-          paging: ""
+          paging:
+            currentPage: 0
+            totalPages: 6
+            pageSize: 1
+            totalCount: 5
+            hasPrevious: true
+            hasNext: true
           data:
-          - changeRequestId: 0
+          - changeRequestId: 5
             changeRequestStatus: open
             needsAttention: true
             title: title
@@ -9616,9 +9612,9 @@ components:
             affectedSettingKeys:
             - affectedSettingKeys
             - affectedSettingKeys
-            commentCount: 6
+            commentCount: 2
             approved: true
-            conflictCount: 1
+            conflictCount: 7
             bypassApproval: true
             appliedAt: 2000-01-23T04:56:07.000+00:00
             appliedByUserId: appliedByUserId
@@ -9629,7 +9625,7 @@ components:
             closedByUserEmail: closedByUserEmail
             closedByUserFullName: closedByUserFullName
             sendNotificationsToApprovers: true
-          - changeRequestId: 0
+          - changeRequestId: 5
             changeRequestStatus: open
             needsAttention: true
             title: title
@@ -9642,9 +9638,9 @@ components:
             affectedSettingKeys:
             - affectedSettingKeys
             - affectedSettingKeys
-            commentCount: 6
+            commentCount: 2
             approved: true
-            conflictCount: 1
+            conflictCount: 7
             bypassApproval: true
             appliedAt: 2000-01-23T04:56:07.000+00:00
             appliedByUserId: appliedByUserId
@@ -9705,13 +9701,11 @@ components:
         branch:
           description: The source control branch on where the scan was performed.
             (Source of the branch selector on the ConfigCat Dashboard)
-          nullable: true
           type: string
         references:
           description: The actual references to the given Feature Flag or Setting.
           items:
             $ref: "#/components/schemas/ReferenceLinesModel"
-          nullable: true
           type: array
         commitUrl:
           description: The related commit's URL.
@@ -9727,7 +9721,6 @@ components:
           type: string
         repository:
           description: The source control repository that contains the scanned code.
-          nullable: true
           type: string
         codeReferenceId:
           description: The identifier of the reference report.
@@ -10759,23 +10752,6 @@ components:
       - featureFlagLimitations
       - readOnly
       - settingValues
-      type: object
-    ConnectRequest:
-      example:
-        clientKey: clientKey
-        jiraJwtToken: jiraJwtToken
-      properties:
-        clientKey:
-          maxLength: 255
-          minLength: 0
-          type: string
-        jiraJwtToken:
-          maxLength: 15000
-          minLength: 0
-          type: string
-      required:
-      - clientKey
-      - jiraJwtToken
       type: object
     ConnectionPreferences:
       description: "The connection preferences for the proxy profile, including SDK\
@@ -12149,7 +12125,6 @@ components:
         details:
           items:
             $ref: "#/components/schemas/IntegrationLinkDetail"
-          nullable: true
           readOnly: true
           type: array
         allIntegrationLinkCount:
@@ -12167,7 +12142,6 @@ components:
         url: url
       properties:
         key:
-          nullable: true
           type: string
         description:
           nullable: true
@@ -12331,7 +12305,6 @@ components:
           type: string
         email:
           description: The invited user's email address.
-          nullable: true
           type: string
         permissionGroupId:
           description: The identifier of the Permission Group the user was invited
@@ -12408,9 +12381,13 @@ components:
       type: string
     MeModel:
       example:
+        id: id
         email: email
         fullName: fullName
       properties:
+        id:
+          readOnly: true
+          type: string
         email:
           readOnly: true
           type: string
@@ -12420,6 +12397,7 @@ components:
       required:
       - email
       - fullName
+      - id
       type: object
     MemberModel:
       example:
@@ -12431,7 +12409,6 @@ components:
       properties:
         userId:
           description: Identifier of the Member.
-          nullable: true
           type: string
         productId:
           description: Identifier of the Product where the Member has access.
@@ -12443,11 +12420,9 @@ components:
           type: integer
         fullName:
           description: Name of the Member.
-          nullable: true
           type: string
         email:
           description: Email of the Member.
-          nullable: true
           type: string
       required:
       - email
@@ -12557,7 +12532,6 @@ components:
           type: string
         email:
           description: The invited user's email address.
-          nullable: true
           type: string
         productId:
           description: The identifier of the Product the user was invited to.
@@ -12565,7 +12539,6 @@ components:
           type: string
         productName:
           description: The name of the Product the user was invited to.
-          nullable: true
           type: string
         permissionGroupId:
           description: The identifier of the Permission Group the user was invited
@@ -12893,6 +12866,13 @@ components:
       - productId
       type: object
     PagingResponseInfo:
+      example:
+        currentPage: 0
+        totalPages: 6
+        pageSize: 1
+        totalCount: 5
+        hasPrevious: true
+        hasNext: true
       properties:
         currentPage:
           format: int32
@@ -13559,7 +13539,6 @@ components:
             saving and publishing.
           items:
             $ref: "#/components/schemas/ReasonRequiredEnvironmentModel"
-          nullable: true
           type: array
         mandatorySettingHint:
           description: Indicates whether Feature flags and Settings must have a hint.
@@ -13573,7 +13552,6 @@ components:
             before changes are applied.
           items:
             $ref: "#/components/schemas/ApproveRequiredEnvironmentModel"
-          nullable: true
           type: array
       required:
       - approveRequired
@@ -13969,7 +13947,6 @@ components:
           type: boolean
         environmentName:
           description: Name of the Environment.
-          nullable: true
           type: string
       required:
       - environmentId
@@ -15757,7 +15734,6 @@ components:
         reason: reason
         applyAt: 2000-01-23T04:56:07.000+00:00
         bypassApproval: true
-        sendNotificationsToApprovers: true
       properties:
         title:
           description: The updated title of the Change Request.
@@ -15777,11 +15753,6 @@ components:
           type: string
         bypassApproval:
           description: The updated bypass-approval flag for scheduled changes.
-          nullable: true
-          type: boolean
-        sendNotificationsToApprovers:
-          description: The updated flag for whether email notifications should be
-            sent to team members with approval permission about this Change Request.
           nullable: true
           type: boolean
       required:
@@ -17280,15 +17251,12 @@ components:
       properties:
         userId:
           description: Identifier of the Member.
-          nullable: true
           type: string
         fullName:
           description: Name of the Member.
-          nullable: true
           type: string
         email:
           description: Email of the Member.
-          nullable: true
           type: string
         twoFactorEnabled:
           description: Determines whether 2FA is enabled for the Member.
@@ -17448,6 +17416,7 @@ components:
           type: string
         value:
           description: The HTTP header value.
+          nullable: true
           type: string
         isSecure:
           description: Indicates whether the header value is sensitive.
@@ -17536,7 +17505,6 @@ components:
       properties:
         key1:
           description: The first signing key.
-          nullable: true
           type: string
         key2:
           description: The second signing key.

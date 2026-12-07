@@ -46,16 +46,6 @@ and a boolean to check if the value has been set.
 SetDetails sets Details field to given value.
 
 
-### SetDetailsNil
-
-`func (o *IntegrationLinkDetailsModel) SetDetailsNil(b bool)`
-
- SetDetailsNil sets the value for Details to be an explicit nil
-
-### UnsetDetails
-`func (o *IntegrationLinkDetailsModel) UnsetDetails()`
-
-UnsetDetails ensures that no value is present for Details, not even an explicit nil
 ### GetAllIntegrationLinkCount
 
 `func (o *IntegrationLinkDetailsModel) GetAllIntegrationLinkCount() int32`

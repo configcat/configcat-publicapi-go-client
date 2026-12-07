@@ -23,7 +23,7 @@ var _ MappedNullable = &CodeReferenceModel{}
 // CodeReferenceModel struct for CodeReferenceModel
 type CodeReferenceModel struct {
 	// The source control branch on where the scan was performed. (Source of the branch selector on the ConfigCat Dashboard)
-	Branch NullableString `json:"branch"`
+	Branch string `json:"branch"`
 	// The actual references to the given Feature Flag or Setting.
 	References []ReferenceLinesModel `json:"references"`
 	// The related commit's URL.
@@ -33,7 +33,7 @@ type CodeReferenceModel struct {
 	// The date and time when the reference report was uploaded.
 	SyncedAt time.Time `json:"syncedAt"`
 	// The source control repository that contains the scanned code.
-	Repository NullableString `json:"repository"`
+	Repository string `json:"repository"`
 	// The identifier of the reference report.
 	CodeReferenceId string `json:"codeReferenceId"`
 	// The code reference scanning tool's name.
@@ -47,7 +47,7 @@ type _CodeReferenceModel CodeReferenceModel
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCodeReferenceModel(branch NullableString, references []ReferenceLinesModel, commitUrl NullableString, commitHash NullableString, syncedAt time.Time, repository NullableString, codeReferenceId string, uploader NullableString) *CodeReferenceModel {
+func NewCodeReferenceModel(branch string, references []ReferenceLinesModel, commitUrl NullableString, commitHash NullableString, syncedAt time.Time, repository string, codeReferenceId string, uploader NullableString) *CodeReferenceModel {
 	this := CodeReferenceModel{}
 	this.Branch = branch
 	this.References = references
@@ -69,33 +69,30 @@ func NewCodeReferenceModelWithDefaults() *CodeReferenceModel {
 }
 
 // GetBranch returns the Branch field value
-// If the value is explicit nil, the zero value for string will be returned
 func (o *CodeReferenceModel) GetBranch() string {
-	if o == nil || o.Branch.Get() == nil {
+	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return *o.Branch.Get()
+	return o.Branch
 }
 
 // GetBranchOk returns a tuple with the Branch field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *CodeReferenceModel) GetBranchOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.Branch.Get(), o.Branch.IsSet()
+	return &o.Branch, true
 }
 
 // SetBranch sets field value
 func (o *CodeReferenceModel) SetBranch(v string) {
-	o.Branch.Set(&v)
+	o.Branch = v
 }
 
 // GetReferences returns the References field value
-// If the value is explicit nil, the zero value for []ReferenceLinesModel will be returned
 func (o *CodeReferenceModel) GetReferences() []ReferenceLinesModel {
 	if o == nil {
 		var ret []ReferenceLinesModel
@@ -107,9 +104,8 @@ func (o *CodeReferenceModel) GetReferences() []ReferenceLinesModel {
 
 // GetReferencesOk returns a tuple with the References field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *CodeReferenceModel) GetReferencesOk() ([]ReferenceLinesModel, bool) {
-	if o == nil || IsNil(o.References) {
+	if o == nil {
 		return nil, false
 	}
 	return o.References, true
@@ -197,29 +193,27 @@ func (o *CodeReferenceModel) SetSyncedAt(v time.Time) {
 }
 
 // GetRepository returns the Repository field value
-// If the value is explicit nil, the zero value for string will be returned
 func (o *CodeReferenceModel) GetRepository() string {
-	if o == nil || o.Repository.Get() == nil {
+	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return *o.Repository.Get()
+	return o.Repository
 }
 
 // GetRepositoryOk returns a tuple with the Repository field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *CodeReferenceModel) GetRepositoryOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.Repository.Get(), o.Repository.IsSet()
+	return &o.Repository, true
 }
 
 // SetRepository sets field value
 func (o *CodeReferenceModel) SetRepository(v string) {
-	o.Repository.Set(&v)
+	o.Repository = v
 }
 
 // GetCodeReferenceId returns the CodeReferenceId field value
@@ -282,14 +276,12 @@ func (o CodeReferenceModel) MarshalJSON() ([]byte, error) {
 
 func (o CodeReferenceModel) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["branch"] = o.Branch.Get()
-	if o.References != nil {
-		toSerialize["references"] = o.References
-	}
+	toSerialize["branch"] = o.Branch
+	toSerialize["references"] = o.References
 	toSerialize["commitUrl"] = o.CommitUrl.Get()
 	toSerialize["commitHash"] = o.CommitHash.Get()
 	toSerialize["syncedAt"] = o.SyncedAt
-	toSerialize["repository"] = o.Repository.Get()
+	toSerialize["repository"] = o.Repository
 	toSerialize["codeReferenceId"] = o.CodeReferenceId
 	toSerialize["uploader"] = o.Uploader.Get()
 

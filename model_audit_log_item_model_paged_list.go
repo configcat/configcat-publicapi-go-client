@@ -21,7 +21,7 @@ var _ MappedNullable = &AuditLogItemModelPagedList{}
 
 // AuditLogItemModelPagedList struct for AuditLogItemModelPagedList
 type AuditLogItemModelPagedList struct {
-	Paging NullablePagingResponseInfo `json:"paging"`
+	Paging PagingResponseInfo `json:"paging"`
 	Data []AuditLogItemModel `json:"data"`
 	AdditionalProperties map[string]interface{}
 }
@@ -32,7 +32,7 @@ type _AuditLogItemModelPagedList AuditLogItemModelPagedList
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAuditLogItemModelPagedList(paging NullablePagingResponseInfo, data []AuditLogItemModel) *AuditLogItemModelPagedList {
+func NewAuditLogItemModelPagedList(paging PagingResponseInfo, data []AuditLogItemModel) *AuditLogItemModelPagedList {
 	this := AuditLogItemModelPagedList{}
 	this.Paging = paging
 	this.Data = data
@@ -48,33 +48,30 @@ func NewAuditLogItemModelPagedListWithDefaults() *AuditLogItemModelPagedList {
 }
 
 // GetPaging returns the Paging field value
-// If the value is explicit nil, the zero value for PagingResponseInfo will be returned
 func (o *AuditLogItemModelPagedList) GetPaging() PagingResponseInfo {
-	if o == nil || o.Paging.Get() == nil {
+	if o == nil {
 		var ret PagingResponseInfo
 		return ret
 	}
 
-	return *o.Paging.Get()
+	return o.Paging
 }
 
 // GetPagingOk returns a tuple with the Paging field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AuditLogItemModelPagedList) GetPagingOk() (*PagingResponseInfo, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.Paging.Get(), o.Paging.IsSet()
+	return &o.Paging, true
 }
 
 // SetPaging sets field value
 func (o *AuditLogItemModelPagedList) SetPaging(v PagingResponseInfo) {
-	o.Paging.Set(&v)
+	o.Paging = v
 }
 
 // GetData returns the Data field value
-// If the value is explicit nil, the zero value for []AuditLogItemModel will be returned
 func (o *AuditLogItemModelPagedList) GetData() []AuditLogItemModel {
 	if o == nil {
 		var ret []AuditLogItemModel
@@ -86,9 +83,8 @@ func (o *AuditLogItemModelPagedList) GetData() []AuditLogItemModel {
 
 // GetDataOk returns a tuple with the Data field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AuditLogItemModelPagedList) GetDataOk() ([]AuditLogItemModel, bool) {
-	if o == nil || IsNil(o.Data) {
+	if o == nil {
 		return nil, false
 	}
 	return o.Data, true
@@ -109,10 +105,8 @@ func (o AuditLogItemModelPagedList) MarshalJSON() ([]byte, error) {
 
 func (o AuditLogItemModelPagedList) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["paging"] = o.Paging.Get()
-	if o.Data != nil {
-		toSerialize["data"] = o.Data
-	}
+	toSerialize["paging"] = o.Paging
+	toSerialize["data"] = o.Data
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value

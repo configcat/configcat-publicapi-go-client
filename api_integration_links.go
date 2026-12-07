@@ -375,7 +375,14 @@ type IntegrationLinksAPIJiraAddOrUpdateIntegrationLinkRequest struct {
 	environmentId string
 	settingId int32
 	key string
+	xAtlassianCloudId *string
 	addOrUpdateJiraIntegrationLinkModel *AddOrUpdateJiraIntegrationLinkModel
+}
+
+// The X-Atlassian-Cloud-Id header value.
+func (r IntegrationLinksAPIJiraAddOrUpdateIntegrationLinkRequest) XAtlassianCloudId(xAtlassianCloudId string) IntegrationLinksAPIJiraAddOrUpdateIntegrationLinkRequest {
+	r.xAtlassianCloudId = &xAtlassianCloudId
+	return r
 }
 
 func (r IntegrationLinksAPIJiraAddOrUpdateIntegrationLinkRequest) AddOrUpdateJiraIntegrationLinkModel(addOrUpdateJiraIntegrationLinkModel AddOrUpdateJiraIntegrationLinkModel) IntegrationLinksAPIJiraAddOrUpdateIntegrationLinkRequest {
@@ -447,6 +454,9 @@ func (a *IntegrationLinksAPIService) JiraAddOrUpdateIntegrationLinkExecute(r Int
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.xAtlassianCloudId != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "X-Atlassian-Cloud-Id", r.xAtlassianCloudId, "simple", "")
+	}
 	// body params
 	localVarPostBody = r.addOrUpdateJiraIntegrationLinkModel
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
@@ -484,98 +494,4 @@ func (a *IntegrationLinksAPIService) JiraAddOrUpdateIntegrationLinkExecute(r Int
 	}
 
 	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type IntegrationLinksAPIJiraConnectRequest struct {
-	ctx context.Context
-	ApiService *IntegrationLinksAPIService
-	connectRequest *ConnectRequest
-}
-
-func (r IntegrationLinksAPIJiraConnectRequest) ConnectRequest(connectRequest ConnectRequest) IntegrationLinksAPIJiraConnectRequest {
-	r.connectRequest = &connectRequest
-	return r
-}
-
-func (r IntegrationLinksAPIJiraConnectRequest) Execute() (*http.Response, error) {
-	return r.ApiService.JiraConnectExecute(r)
-}
-
-/*
-JiraConnect Method for JiraConnect
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return IntegrationLinksAPIJiraConnectRequest
-*/
-func (a *IntegrationLinksAPIService) JiraConnect(ctx context.Context) IntegrationLinksAPIJiraConnectRequest {
-	return IntegrationLinksAPIJiraConnectRequest{
-		ApiService: a,
-		ctx: ctx,
-	}
-}
-
-// Execute executes the request
-func (a *IntegrationLinksAPIService) JiraConnectExecute(r IntegrationLinksAPIJiraConnectRequest) (*http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationLinksAPIService.JiraConnect")
-	if err != nil {
-		return nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/v1/jira/connect"
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json", "text/json", "application/*+json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.connectRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarHTTPResponse, newErr
-	}
-
-	return localVarHTTPResponse, nil
 }

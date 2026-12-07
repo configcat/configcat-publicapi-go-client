@@ -5,14 +5,14 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Key** | **string** | The HTTP header key. | 
-**Value** | **string** | The HTTP header value. | 
+**Value** | **NullableString** | The HTTP header value. | 
 **IsSecure** | **bool** | Indicates whether the header value is sensitive. | 
 
 ## Methods
 
 ### NewWebhookHeaderResponseModel
 
-`func NewWebhookHeaderResponseModel(key string, value string, isSecure bool, ) *WebhookHeaderResponseModel`
+`func NewWebhookHeaderResponseModel(key string, value NullableString, isSecure bool, ) *WebhookHeaderResponseModel`
 
 NewWebhookHeaderResponseModel instantiates a new WebhookHeaderResponseModel object
 This constructor will assign default values to properties that have it defined,
@@ -67,6 +67,16 @@ and a boolean to check if the value has been set.
 SetValue sets Value field to given value.
 
 
+### SetValueNil
+
+`func (o *WebhookHeaderResponseModel) SetValueNil(b bool)`
+
+ SetValueNil sets the value for Value to be an explicit nil
+
+### UnsetValue
+`func (o *WebhookHeaderResponseModel) UnsetValue()`
+
+UnsetValue ensures that no value is present for Value, not even an explicit nil
 ### GetIsSecure
 
 `func (o *WebhookHeaderResponseModel) GetIsSecure() bool`

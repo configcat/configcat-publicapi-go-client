@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**JiraJwtToken** | **string** |  | 
-**ClientKey** | **string** |  | 
+**JiraJwtToken** | Pointer to **NullableString** |  | [optional] 
+**ClientKey** | Pointer to **NullableString** |  | [optional] 
 **Description** | Pointer to **NullableString** |  | [optional] 
 **Url** | Pointer to **NullableString** |  | [optional] 
 
@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 
 ### NewAddOrUpdateJiraIntegrationLinkModel
 
-`func NewAddOrUpdateJiraIntegrationLinkModel(jiraJwtToken string, clientKey string, ) *AddOrUpdateJiraIntegrationLinkModel`
+`func NewAddOrUpdateJiraIntegrationLinkModel() *AddOrUpdateJiraIntegrationLinkModel`
 
 NewAddOrUpdateJiraIntegrationLinkModel instantiates a new AddOrUpdateJiraIntegrationLinkModel object
 This constructor will assign default values to properties that have it defined,
@@ -47,7 +47,22 @@ and a boolean to check if the value has been set.
 
 SetJiraJwtToken sets JiraJwtToken field to given value.
 
+### HasJiraJwtToken
 
+`func (o *AddOrUpdateJiraIntegrationLinkModel) HasJiraJwtToken() bool`
+
+HasJiraJwtToken returns a boolean if a field has been set.
+
+### SetJiraJwtTokenNil
+
+`func (o *AddOrUpdateJiraIntegrationLinkModel) SetJiraJwtTokenNil(b bool)`
+
+ SetJiraJwtTokenNil sets the value for JiraJwtToken to be an explicit nil
+
+### UnsetJiraJwtToken
+`func (o *AddOrUpdateJiraIntegrationLinkModel) UnsetJiraJwtToken()`
+
+UnsetJiraJwtToken ensures that no value is present for JiraJwtToken, not even an explicit nil
 ### GetClientKey
 
 `func (o *AddOrUpdateJiraIntegrationLinkModel) GetClientKey() string`
@@ -67,7 +82,22 @@ and a boolean to check if the value has been set.
 
 SetClientKey sets ClientKey field to given value.
 
+### HasClientKey
 
+`func (o *AddOrUpdateJiraIntegrationLinkModel) HasClientKey() bool`
+
+HasClientKey returns a boolean if a field has been set.
+
+### SetClientKeyNil
+
+`func (o *AddOrUpdateJiraIntegrationLinkModel) SetClientKeyNil(b bool)`
+
+ SetClientKeyNil sets the value for ClientKey to be an explicit nil
+
+### UnsetClientKey
+`func (o *AddOrUpdateJiraIntegrationLinkModel) UnsetClientKey()`
+
+UnsetClientKey ensures that no value is present for ClientKey, not even an explicit nil
 ### GetDescription
 
 `func (o *AddOrUpdateJiraIntegrationLinkModel) GetDescription() string`

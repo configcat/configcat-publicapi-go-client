@@ -5,9 +5,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **InvitationId** | **string** | The identifier of the Invitation. | 
-**Email** | **NullableString** | The invited user&#39;s email address. | 
+**Email** | **string** | The invited user&#39;s email address. | 
 **ProductId** | **string** | The identifier of the Product the user was invited to. | 
-**ProductName** | **NullableString** | The name of the Product the user was invited to. | 
+**ProductName** | **string** | The name of the Product the user was invited to. | 
 **PermissionGroupId** | **int64** | The identifier of the Permission Group the user was invited to. | 
 **CreatedAt** | **time.Time** | Creation time of the Invitation. | 
 **Expired** | **bool** | Determines whether the Invitation is expired. | 
@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 
 ### NewOrganizationInvitationModel
 
-`func NewOrganizationInvitationModel(invitationId string, email NullableString, productId string, productName NullableString, permissionGroupId int64, createdAt time.Time, expired bool, expires time.Time, ) *OrganizationInvitationModel`
+`func NewOrganizationInvitationModel(invitationId string, email string, productId string, productName string, permissionGroupId int64, createdAt time.Time, expired bool, expires time.Time, ) *OrganizationInvitationModel`
 
 NewOrganizationInvitationModel instantiates a new OrganizationInvitationModel object
 This constructor will assign default values to properties that have it defined,
@@ -72,16 +72,6 @@ and a boolean to check if the value has been set.
 SetEmail sets Email field to given value.
 
 
-### SetEmailNil
-
-`func (o *OrganizationInvitationModel) SetEmailNil(b bool)`
-
- SetEmailNil sets the value for Email to be an explicit nil
-
-### UnsetEmail
-`func (o *OrganizationInvitationModel) UnsetEmail()`
-
-UnsetEmail ensures that no value is present for Email, not even an explicit nil
 ### GetProductId
 
 `func (o *OrganizationInvitationModel) GetProductId() string`
@@ -122,16 +112,6 @@ and a boolean to check if the value has been set.
 SetProductName sets ProductName field to given value.
 
 
-### SetProductNameNil
-
-`func (o *OrganizationInvitationModel) SetProductNameNil(b bool)`
-
- SetProductNameNil sets the value for ProductName to be an explicit nil
-
-### UnsetProductName
-`func (o *OrganizationInvitationModel) UnsetProductName()`
-
-UnsetProductName ensures that no value is present for ProductName, not even an explicit nil
 ### GetPermissionGroupId
 
 `func (o *OrganizationInvitationModel) GetPermissionGroupId() int64`

@@ -4,16 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**UserId** | **NullableString** | Identifier of the Member. | 
-**FullName** | **NullableString** | Name of the Member. | 
-**Email** | **NullableString** | Email of the Member. | 
+**UserId** | **string** | Identifier of the Member. | 
+**FullName** | **string** | Name of the Member. | 
+**Email** | **string** | Email of the Member. | 
 **TwoFactorEnabled** | **bool** | Determines whether 2FA is enabled for the Member. | 
 
 ## Methods
 
 ### NewUserModel
 
-`func NewUserModel(userId NullableString, fullName NullableString, email NullableString, twoFactorEnabled bool, ) *UserModel`
+`func NewUserModel(userId string, fullName string, email string, twoFactorEnabled bool, ) *UserModel`
 
 NewUserModel instantiates a new UserModel object
 This constructor will assign default values to properties that have it defined,
@@ -48,16 +48,6 @@ and a boolean to check if the value has been set.
 SetUserId sets UserId field to given value.
 
 
-### SetUserIdNil
-
-`func (o *UserModel) SetUserIdNil(b bool)`
-
- SetUserIdNil sets the value for UserId to be an explicit nil
-
-### UnsetUserId
-`func (o *UserModel) UnsetUserId()`
-
-UnsetUserId ensures that no value is present for UserId, not even an explicit nil
 ### GetFullName
 
 `func (o *UserModel) GetFullName() string`
@@ -78,16 +68,6 @@ and a boolean to check if the value has been set.
 SetFullName sets FullName field to given value.
 
 
-### SetFullNameNil
-
-`func (o *UserModel) SetFullNameNil(b bool)`
-
- SetFullNameNil sets the value for FullName to be an explicit nil
-
-### UnsetFullName
-`func (o *UserModel) UnsetFullName()`
-
-UnsetFullName ensures that no value is present for FullName, not even an explicit nil
 ### GetEmail
 
 `func (o *UserModel) GetEmail() string`
@@ -108,16 +88,6 @@ and a boolean to check if the value has been set.
 SetEmail sets Email field to given value.
 
 
-### SetEmailNil
-
-`func (o *UserModel) SetEmailNil(b bool)`
-
- SetEmailNil sets the value for Email to be an explicit nil
-
-### UnsetEmail
-`func (o *UserModel) UnsetEmail()`
-
-UnsetEmail ensures that no value is present for Email, not even an explicit nil
 ### GetTwoFactorEnabled
 
 `func (o *UserModel) GetTwoFactorEnabled() bool`

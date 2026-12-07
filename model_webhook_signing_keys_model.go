@@ -22,7 +22,7 @@ var _ MappedNullable = &WebhookSigningKeysModel{}
 // WebhookSigningKeysModel struct for WebhookSigningKeysModel
 type WebhookSigningKeysModel struct {
 	// The first signing key.
-	Key1 NullableString `json:"key1"`
+	Key1 string `json:"key1"`
 	// The second signing key.
 	Key2 NullableString `json:"key2"`
 	AdditionalProperties map[string]interface{}
@@ -34,7 +34,7 @@ type _WebhookSigningKeysModel WebhookSigningKeysModel
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWebhookSigningKeysModel(key1 NullableString, key2 NullableString) *WebhookSigningKeysModel {
+func NewWebhookSigningKeysModel(key1 string, key2 NullableString) *WebhookSigningKeysModel {
 	this := WebhookSigningKeysModel{}
 	this.Key1 = key1
 	this.Key2 = key2
@@ -50,29 +50,27 @@ func NewWebhookSigningKeysModelWithDefaults() *WebhookSigningKeysModel {
 }
 
 // GetKey1 returns the Key1 field value
-// If the value is explicit nil, the zero value for string will be returned
 func (o *WebhookSigningKeysModel) GetKey1() string {
-	if o == nil || o.Key1.Get() == nil {
+	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return *o.Key1.Get()
+	return o.Key1
 }
 
 // GetKey1Ok returns a tuple with the Key1 field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *WebhookSigningKeysModel) GetKey1Ok() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.Key1.Get(), o.Key1.IsSet()
+	return &o.Key1, true
 }
 
 // SetKey1 sets field value
 func (o *WebhookSigningKeysModel) SetKey1(v string) {
-	o.Key1.Set(&v)
+	o.Key1 = v
 }
 
 // GetKey2 returns the Key2 field value
@@ -111,7 +109,7 @@ func (o WebhookSigningKeysModel) MarshalJSON() ([]byte, error) {
 
 func (o WebhookSigningKeysModel) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["key1"] = o.Key1.Get()
+	toSerialize["key1"] = o.Key1
 	toSerialize["key2"] = o.Key2.Get()
 
 	for key, value := range o.AdditionalProperties {

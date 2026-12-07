@@ -4,17 +4,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**UserId** | **NullableString** | Identifier of the Member. | 
+**UserId** | **string** | Identifier of the Member. | 
 **ProductId** | **string** | Identifier of the Product where the Member has access. | 
 **PermissionGroupId** | **int64** | Identifier of the Member&#39;s Permission Group. | 
-**FullName** | **NullableString** | Name of the Member. | 
-**Email** | **NullableString** | Email of the Member. | 
+**FullName** | **string** | Name of the Member. | 
+**Email** | **string** | Email of the Member. | 
 
 ## Methods
 
 ### NewMemberModel
 
-`func NewMemberModel(userId NullableString, productId string, permissionGroupId int64, fullName NullableString, email NullableString, ) *MemberModel`
+`func NewMemberModel(userId string, productId string, permissionGroupId int64, fullName string, email string, ) *MemberModel`
 
 NewMemberModel instantiates a new MemberModel object
 This constructor will assign default values to properties that have it defined,
@@ -49,16 +49,6 @@ and a boolean to check if the value has been set.
 SetUserId sets UserId field to given value.
 
 
-### SetUserIdNil
-
-`func (o *MemberModel) SetUserIdNil(b bool)`
-
- SetUserIdNil sets the value for UserId to be an explicit nil
-
-### UnsetUserId
-`func (o *MemberModel) UnsetUserId()`
-
-UnsetUserId ensures that no value is present for UserId, not even an explicit nil
 ### GetProductId
 
 `func (o *MemberModel) GetProductId() string`
@@ -119,16 +109,6 @@ and a boolean to check if the value has been set.
 SetFullName sets FullName field to given value.
 
 
-### SetFullNameNil
-
-`func (o *MemberModel) SetFullNameNil(b bool)`
-
- SetFullNameNil sets the value for FullName to be an explicit nil
-
-### UnsetFullName
-`func (o *MemberModel) UnsetFullName()`
-
-UnsetFullName ensures that no value is present for FullName, not even an explicit nil
 ### GetEmail
 
 `func (o *MemberModel) GetEmail() string`
@@ -149,16 +129,6 @@ and a boolean to check if the value has been set.
 SetEmail sets Email field to given value.
 
 
-### SetEmailNil
-
-`func (o *MemberModel) SetEmailNil(b bool)`
-
- SetEmailNil sets the value for Email to be an explicit nil
-
-### UnsetEmail
-`func (o *MemberModel) UnsetEmail()`
-
-UnsetEmail ensures that no value is present for Email, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
