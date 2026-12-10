@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ProxyProfileId** | **string** | The unique identifier of the proxy profile. | 
+**OrganizationId** | **string** | The unique identifier of the Organization to which the proxy profile belongs. | 
 **Name** | **string** | The name of the proxy profile. | 
 **Description** | **NullableString** | The description of the proxy profile. | 
 **LastAccessedAt** | **NullableTime** | The date and time when the proxy profile was last accessed. | 
@@ -15,7 +16,7 @@ Name | Type | Description | Notes
 
 ### NewProxyProfileModel
 
-`func NewProxyProfileModel(proxyProfileId string, name string, description NullableString, lastAccessedAt NullableTime, connectionPreferences ConnectionPreferences, sdkKeySelectionRules []ProxyProfileSelectionRule, ) *ProxyProfileModel`
+`func NewProxyProfileModel(proxyProfileId string, organizationId string, name string, description NullableString, lastAccessedAt NullableTime, connectionPreferences ConnectionPreferences, sdkKeySelectionRules []ProxyProfileSelectionRule, ) *ProxyProfileModel`
 
 NewProxyProfileModel instantiates a new ProxyProfileModel object
 This constructor will assign default values to properties that have it defined,
@@ -48,6 +49,26 @@ and a boolean to check if the value has been set.
 `func (o *ProxyProfileModel) SetProxyProfileId(v string)`
 
 SetProxyProfileId sets ProxyProfileId field to given value.
+
+
+### GetOrganizationId
+
+`func (o *ProxyProfileModel) GetOrganizationId() string`
+
+GetOrganizationId returns the OrganizationId field if non-nil, zero value otherwise.
+
+### GetOrganizationIdOk
+
+`func (o *ProxyProfileModel) GetOrganizationIdOk() (*string, bool)`
+
+GetOrganizationIdOk returns a tuple with the OrganizationId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOrganizationId
+
+`func (o *ProxyProfileModel) SetOrganizationId(v string)`
+
+SetOrganizationId sets OrganizationId field to given value.
 
 
 ### GetName

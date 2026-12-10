@@ -1,7 +1,7 @@
 /*
 ConfigCat Public Management API
 
-The purpose of this API is to access the ConfigCat platform programmatically. You can **Create**, **Read**, **Update** and **Delete** any entities like **Feature Flags, Configs, Environments** or **Products** within ConfigCat.  **Base API URL**: https://api.configcat.com  If you prefer the swagger documentation, you can find it here: [Swagger UI](https://api.configcat.com/swagger).  The API is based on HTTP REST, uses resource-oriented URLs, status codes and supports JSON  format.   **Important:** Do not use this API for accessing and evaluating feature flag values. Use the [SDKs](https://configcat.com/docs/sdk-reference/overview) or the [ConfigCat Proxy](https://configcat.com/docs/advanced/proxy/proxy-overview/) instead.  # OpenAPI Specification  The complete specification is publicly available in the following formats:  - [OpenAPI v3](https://api.configcat.com/docs/v1/swagger.json) - [Swagger v2](https://api.configcat.com/docs/v1/swagger.v2.json)  You can use it to generate client libraries in various languages with [OpenAPI Generator](https://github.com/OpenAPITools/openapi-generator) or [Swagger Codegen](https://swagger.io/tools/swagger-codegen/) to interact with this API.  # Authentication This API uses the [Basic HTTP Authentication Scheme](https://en.wikipedia.org/wiki/Basic_access_authentication).   <!-- ReDoc-Inject: <security-definitions> -->  # Throttling and rate limits All the rate limited API calls are returning information about the current rate limit period in the following HTTP headers:  | Header | Description | | :- | :- | | X-Rate-Limit-Remaining | The maximum number of requests remaining in the current rate limit period. | | X-Rate-Limit-Reset     | The time when the current rate limit period resets.        |  When the rate limit is exceeded by a request, the API returns with a `HTTP 429 - Too many requests` status along with a `Retry-After` HTTP header. 
+The purpose of this API is to access the ConfigCat platform programmatically. You can **Create**, **Read**, **Update** and **Delete** any entities like **Feature Flags, Configs, Environments** or **Products** within ConfigCat.  **Base API URL**: https://test-api.configcat.com  If you prefer the swagger documentation, you can find it here: [Swagger UI](https://test-api.configcat.com/swagger).  The API is based on HTTP REST, uses resource-oriented URLs, status codes and supports JSON  format.   **Important:** Do not use this API for accessing and evaluating feature flag values. Use the [SDKs](https://configcat.com/docs/sdk-reference/overview) or the [ConfigCat Proxy](https://configcat.com/docs/advanced/proxy/proxy-overview/) instead.  # OpenAPI Specification  The complete specification is publicly available in the following formats:  - [OpenAPI v3](https://test-api.configcat.com/docs/v1/swagger.json) - [Swagger v2](https://test-api.configcat.com/docs/v1/swagger.v2.json)  You can use it to generate client libraries in various languages with [OpenAPI Generator](https://github.com/OpenAPITools/openapi-generator) or [Swagger Codegen](https://swagger.io/tools/swagger-codegen/) to interact with this API.  # Authentication This API uses the [Basic HTTP Authentication Scheme](https://en.wikipedia.org/wiki/Basic_access_authentication).   <!-- ReDoc-Inject: <security-definitions> -->  # Throttling and rate limits All the rate limited API calls are returning information about the current rate limit period in the following HTTP headers:  | Header | Description | | :- | :- | | X-Rate-Limit-Remaining | The maximum number of requests remaining in the current rate limit period. | | X-Rate-Limit-Reset     | The time when the current rate limit period resets.        |  When the rate limit is exceeded by a request, the API returns with a `HTTP 429 - Too many requests` status along with a `Retry-After` HTTP header. 
 
 API version: v1
 Contact: support@configcat.com
@@ -24,6 +24,8 @@ var _ MappedNullable = &ProxyProfileModel{}
 type ProxyProfileModel struct {
 	// The unique identifier of the proxy profile.
 	ProxyProfileId string `json:"proxyProfileId"`
+	// The unique identifier of the Organization to which the proxy profile belongs.
+	OrganizationId string `json:"organizationId"`
 	// The name of the proxy profile.
 	Name string `json:"name"`
 	// The description of the proxy profile.
@@ -41,9 +43,10 @@ type _ProxyProfileModel ProxyProfileModel
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewProxyProfileModel(proxyProfileId string, name string, description NullableString, lastAccessedAt NullableTime, connectionPreferences ConnectionPreferences, sdkKeySelectionRules []ProxyProfileSelectionRule) *ProxyProfileModel {
+func NewProxyProfileModel(proxyProfileId string, organizationId string, name string, description NullableString, lastAccessedAt NullableTime, connectionPreferences ConnectionPreferences, sdkKeySelectionRules []ProxyProfileSelectionRule) *ProxyProfileModel {
 	this := ProxyProfileModel{}
 	this.ProxyProfileId = proxyProfileId
+	this.OrganizationId = organizationId
 	this.Name = name
 	this.Description = description
 	this.LastAccessedAt = lastAccessedAt
@@ -82,6 +85,30 @@ func (o *ProxyProfileModel) GetProxyProfileIdOk() (*string, bool) {
 // SetProxyProfileId sets field value
 func (o *ProxyProfileModel) SetProxyProfileId(v string) {
 	o.ProxyProfileId = v
+}
+
+// GetOrganizationId returns the OrganizationId field value
+func (o *ProxyProfileModel) GetOrganizationId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.OrganizationId
+}
+
+// GetOrganizationIdOk returns a tuple with the OrganizationId field value
+// and a boolean to check if the value has been set.
+func (o *ProxyProfileModel) GetOrganizationIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.OrganizationId, true
+}
+
+// SetOrganizationId sets field value
+func (o *ProxyProfileModel) SetOrganizationId(v string) {
+	o.OrganizationId = v
 }
 
 // GetName returns the Name field value
@@ -219,6 +246,7 @@ func (o ProxyProfileModel) MarshalJSON() ([]byte, error) {
 func (o ProxyProfileModel) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["proxyProfileId"] = o.ProxyProfileId
+	toSerialize["organizationId"] = o.OrganizationId
 	toSerialize["name"] = o.Name
 	toSerialize["description"] = o.Description.Get()
 	toSerialize["lastAccessedAt"] = o.LastAccessedAt.Get()
@@ -238,6 +266,7 @@ func (o *ProxyProfileModel) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"proxyProfileId",
+		"organizationId",
 		"name",
 		"description",
 		"lastAccessedAt",
@@ -273,6 +302,7 @@ func (o *ProxyProfileModel) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "proxyProfileId")
+		delete(additionalProperties, "organizationId")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "description")
 		delete(additionalProperties, "lastAccessedAt")
